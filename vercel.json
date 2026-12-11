@@ -1,0 +1,40 @@
+{
+  "cleanUrls": true,
+  "outputDirectory": "public",
+  "rewrites": [
+    {
+      "source": "/es",
+      "destination": "/"
+    },
+    {
+      "source": "/blog",
+      "has": [
+        {
+          "type": "query",
+          "key": "721c3133_page",
+          "value": "(?<page>[2-9]|1[0-4])"
+        }
+      ],
+      "destination": "/blog/page/:page"
+    },
+    {
+      "source": "/es/blog",
+      "has": [
+        {
+          "type": "query",
+          "key": "721c3133_page",
+          "value": "(?<page>[2-9]|1[0-2])"
+        }
+      ],
+      "destination": "/es/blog/page/:page"
+    },
+    {
+      "source": "/blog",
+      "destination": "/blog/page/1"
+    },
+    {
+      "source": "/es/blog",
+      "destination": "/es/blog/page/1"
+    }
+  ]
+}
