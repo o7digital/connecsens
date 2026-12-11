@@ -1,0 +1,29 @@
+---
+interface Props {
+  language: 'fr-FR' | 'es-ES';
+  pageId: string;
+  collection?: string;
+  slug?: string;
+  bodyClass?: string;
+}
+
+const { language, pageId, collection, slug, bodyClass } = Astro.props;
+---
+
+<!doctype html>
+<html
+  lang={language}
+  data-wf-domain="www.connecsens.com"
+  data-wf-site="6805e1c893e1bc968b99126c"
+  data-wf-page={pageId}
+  data-wf-collection={collection}
+  data-wf-item-slug={slug}
+>
+  <head>
+    <meta charset="utf-8" />
+    <slot name="head" />
+  </head>
+  <body class={bodyClass}>
+    <slot />
+  </body>
+</html>

@@ -1,6 +1,9 @@
 {
+  "framework": "astro",
+  "installCommand": "npm ci",
+  "buildCommand": "npm run build",
   "cleanUrls": true,
-  "outputDirectory": "public",
+  "outputDirectory": "dist",
   "rewrites": [
     {
       "source": "/es",
