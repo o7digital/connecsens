@@ -1,0 +1,80 @@
+.dropdown-caret {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+[data-menu-open] {
+  display: block !important;
+  min-height: 100dvh;
+}
+
+.mobile-menu-overlay:not([hidden]) {
+  display: block;
+  height: 100dvh;
+}
+
+.mobile-menu-overlay[hidden] {
+  display: none;
+}
+
+.rl_faq1_answer[data-faq-interactive] {
+  height: 0;
+  overflow: hidden;
+  transition: height 300ms ease;
+}
+
+.rl_faq1_question[aria-expanded="true"] .rl_faq1_icon-wrapper {
+  transform: rotate(45deg);
+}
+
+.rl_faq1_icon-wrapper {
+  transition: transform 300ms ease;
+}
+
+.reveal-pending {
+  opacity: 0;
+}
+
+.ripple-loading-animation circle {
+  animation: ripple 2s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.ripple-loading-animation circle:nth-child(2) { animation-delay: 100ms; }
+.ripple-loading-animation circle:nth-child(3) { animation-delay: 180ms; }
+.ripple-loading-animation circle:nth-child(4) { animation-delay: 260ms; }
+.ripple-loading-animation circle:nth-child(5) { animation-delay: 350ms; }
+
+@keyframes ripple {
+  0%, 55%, 100% { transform: scale(1); stroke-width: .5; }
+  20% { transform: scale(var(--ripple-scale)); stroke-width: 1; }
+}
+
+form[data-compose-mail] :is(.form-input, .form-select) {
+  background-color: #eee;
+}
+
+#contact-form .button-7.in-form {
+  margin-top: 8px;
+}
+
+form [data-email-status]:not([hidden]),
+[data-newsletter-status]:not([hidden]) {
+  margin-top: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rl_faq1_answer[data-faq-interactive],
+  .rl_faq1_icon-wrapper {
+    transition: none;
+  }
+
+  .ripple-loading-animation circle {
+    animation: none;
+  }
+
+  .marquee-content.scroll {
+    animation-play-state: paused;
+  }
+}

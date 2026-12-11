@@ -8,7 +8,7 @@ interface Props extends HTMLAttributes<'a'> {
 
 const { currentPath, href, class: className, ...attributes } = Astro.props;
 const current = currentPath === href;
-const classes = current ? [className, 'w--current'].filter(Boolean).join(' ') : className;
+const classes = current ? [className, 'is-current'].filter(Boolean).join(' ') : className;
 ---
 
 <a {...attributes} href={href} class={classes} aria-current={current ? 'page' : undefined}><slot /></a>

@@ -1,0 +1,38 @@
+---
+interface Props {
+  page: number;
+  total: number;
+  base: '/blog' | '/es/blog';
+}
+
+const { page, total, base } = Astro.props;
+const selected = Array.from({ length: total }, (_, index) => index + 1).filter(number =>
+  number <= 2 || number > total - 2 || Math.abs(number - page) <= 2 ||
+  (page <= 4 && number <= 8) || (page >= total - 3 && number >= total - 7)
+);
+const href = (number: number) => `${base}?721c3133_page=${number}#articles`;
+---
+
+<nav class="pagination-controls pagination" aria-label="List" data-pagination>
+  {page > 1 && (
+    <a href={href(page - 1)} aria-label="Previous Page" class="pagination-previous previous">
+      <svg class="pagination-previous-icon icon-2" height="12" width="12" viewBox="0 0 12 12" transform="translate(0, 1)" aria-hidden="true" fill="none" stroke="currentColor"><path d="M8 10 4 6l4-4" /></svg>
+      <div class="text-block-9 inline-block">Previous</div>
+    </a>
+  )}
+  <div class="list_page-buttons">
+    {selected.map((number, index) => (
+      <>
+        {index > 0 && number - selected[index - 1] > 1 && <div class="pagination-gap helper" aria-hidden="true">...</div>}
+        <a href={href(number)} class:list={['pagination-button helper', { 'is-current': page === number }]} aria-current={page === number ? 'page' : undefined}>{number}</a>
+      </>
+    ))}
+  </div>
+  <div aria-label={`Page ${page} of ${total}`} class="pagination-count page-count">{page} / {total}</div>
+  {page < total && (
+    <a href={href(page + 1)} aria-label="Next Page" class="pagination-next next">
+      <div class="text-block-8 inline-block">Next</div>
+      <svg class="pagination-next-icon icon-2" height="12" width="12" viewBox="0 0 12 12" transform="translate(0, 1)" aria-hidden="true" fill="none" stroke="currentColor"><path d="M4 2l4 4-4 4" /></svg>
+    </a>
+  )}
+</nav>

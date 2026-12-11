@@ -1,10 +1,10 @@
 # Connec’Sens
 
-Site statique généré avec Astro à partir des pages de [Connec’Sens](https://www.connecsens.com/). Les routes se trouvent dans `src/pages/`, la mise en page dans `src/layouts/` et les composants communs dans `src/components/`. Les styles, médias et scripts Webflow sont conservés dans `public/assets/` pour reproduire le design et les interactions du site.
+Site statique bilingue généré avec Astro. Les routes sont dans `src/pages/`, les composants dans `src/components/` et les interactions dans `src/scripts/`. Les feuilles de style et les médias sont servis depuis `public/`.
 
 - `/` et `/es` servent l’accueil espagnol. `/fr` sert l’accueil français.
-- Les URL des articles et la pagination du blog sont conservées.
-- Les boutons de formulaire ouvrent les formulaires Webflow correspondants sur `www.connecsens.com`, où les envois sont traités.
+- Les articles et la pagination du blog utilisent les URL existantes.
+- Les formulaires préparent un message dans l’application de messagerie du visiteur, à destination du contact de Connec’Sens dans sa langue.
 
 ## Développement local
 

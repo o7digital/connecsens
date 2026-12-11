@@ -1,17 +1,17 @@
-<div class="global-styles"><div class="style-overrides w-embed"><style is:inline>
+<div class="global-styles"><div class="style-overrides embedded-content"><style is:inline>
 
 /* Ensure all elements inherit the color from its parent */
 a,
-.w-input,
-.w-select,
+.form-input,
+.form-select,
 .w-tab-link,
-.w-nav-link,
-.w-nav-brand,
-.w-dropdown-btn,
-.w-dropdown-toggle,
+.site-nav-link,
+.site-brand,
+.dropdown-button,
+.dropdown-trigger,
 .w-slider-arrow-left,
 .w-slider-arrow-right,
-.w-dropdown-link {
+.dropdown-link {
   color: inherit;
   text-decoration: inherit;
   font-size: inherit;
@@ -25,12 +25,12 @@ a,
 }
 
 /* Get rid of top margin on first element in any rich text element */
-.w-richtext > :not(div):first-child, .w-richtext > div:first-child > :first-child {
+.prose-content > :not(div):first-child, .prose-content > div:first-child > :first-child {
   margin-top: 0 !important;
 }
 
 /* Get rid of bottom margin on last element in any rich text element */
-.w-richtext>:last-child, .w-richtext ol li:last-child, .w-richtext ul li:last-child {
+.prose-content>:last-child, .prose-content ol li:last-child, .prose-content ul li:last-child {
     margin-bottom: 0 !important;
 }
 
@@ -84,7 +84,7 @@ a,
   display: none !important;
 }
 
-/* Remove default Webflow chevron from form select */
+/* Use the site chevron for select fields. */
 select{
   -webkit-appearance:none;
 }
