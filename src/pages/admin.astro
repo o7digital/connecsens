@@ -1,89 +1,176 @@
 ---
-const cms = 'https://directus-production-9d562552.up.railway.app';
-const crm = 'https://crm.o7digitalgroup.com';
-const tools = [
-  { id: 'edition', name: 'Éditeur du site', detail: 'Pages en français, espagnol et anglais', icon: '✎', url: `${cms}/admin/content/site_pages` },
-  { id: 'crm', name: 'CRM O7', detail: 'Contacts, pipeline et suivi de l’activité', icon: '◈', url: `${crm}/crm` },
-  { id: 'mindmap', name: 'Carte mentale', detail: 'Idées et brouillons pour les réseaux sociaux', icon: '✧', url: `${crm}/admin/mindmap` },
-  { id: 'buffer', name: 'Buffer', detail: 'Connexions, canaux et brouillons sociaux', icon: '▱', url: `${crm}/admin/mail` },
+import '../styles/studio.css';
+
+const logo = '/assets/media/68064326b61c75c3d416e96b_Connec-Sens-logo-horizontal.avif';
+const image = '/assets/media/681896a1144621e095dad247_c37c7e83fbe657c4bafcae4f4de5785c_vision-min.avif';
+const navigation = [
+  { id: 'accueil', icon: '◈', label: 'Vue d’ensemble' },
+  { id: 'site', icon: '▤', label: 'Éditeur du site' },
+  { id: 'crm', icon: '◉', label: 'CRM O7' },
+  { id: 'carte', icon: '⌘', label: 'Carte mentale' },
+  { id: 'buffer', icon: '▱', label: 'Buffer' },
 ];
 ---
 <!doctype html>
 <html lang="fr">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="robots" content="noindex, nofollow" />
-    <title>Studio Connec’Sens · O7 Digital</title>
+    <meta name="theme-color" content="#182837" />
+    <title>Connec’Sens Studio</title>
     <link rel="icon" href="/assets/media/68500da871b0709c09397829_FAVICON-CONNECSENS.png" />
   </head>
   <body>
-    <aside>
-      <a class="brand" href="/">
-        <img src="/assets/media/68064326b61c75c3d416e96b_Connec-Sens-logo-horizontal.avif" alt="Connec’Sens" width="164" />
-      </a>
-      <nav aria-label="Outils du studio">
-        {tools.map((tool, index) => (
-          <button data-tool={tool.id} data-url={tool.url} data-title={tool.name} type="button" aria-pressed={index === 0}>
-            <span class="tool-icon" aria-hidden="true">{tool.icon}</span><span>{tool.name}<small>{tool.detail}</small></span>
-          </button>
-        ))}
-      </nav>
-      <a class="site-link" href="/">← Voir le site</a>
-    </aside>
-    <main>
-      <header>
-        <div><p>Connec’Sens · O7 Digital</p><h1 id="workspace-title">Éditeur du site</h1></div>
-        <a id="standalone" href={tools[0].url} target="_blank" rel="noopener noreferrer">Ouvrir dans un nouvel onglet ↗</a>
-      </header>
-      <iframe id="workspace" src={tools[0].url} title={tools[0].name} referrerpolicy="strict-origin-when-cross-origin"></iframe>
-    </main>
+    <section class="sign-in" id="sign-in" aria-labelledby="login-title">
+      <div class="sign-in-panel">
+        <a class="brand" href="/fr" aria-label="Voir le site Connec’Sens"><img src={logo} alt="Connec’Sens" width="190" height="54" /></a>
+        <div class="sign-in-body">
+          <p class="eyebrow">Connec’Sens Studio</p>
+          <h1 id="login-title">Connexion au Studio</h1>
+          <form id="login-form">
+            <label for="login-email">Adresse e-mail</label>
+            <input id="login-email" name="email" type="email" autocomplete="username" spellcheck="false" required />
+            <label for="login-password">Mot de passe</label>
+            <div class="password-field">
+              <input id="login-password" name="password" type="password" autocomplete="current-password" required />
+              <button id="show-password" type="button" aria-controls="login-password" aria-pressed="false">Afficher</button>
+            </div>
+            <p id="login-error" class="feedback error" role="alert" hidden></p>
+            <button class="button primary" type="submit">Entrer dans le Studio <span aria-hidden="true">↗</span></button>
+          </form>
+        </div>
+        <footer class="login-footer"><a href="/fr">← Retour au site</a><span>O7 Digital</span></footer>
+      </div>
+      <div class="sign-in-image" aria-hidden="true"><img src={image} alt="" fetchpriority="high" /></div>
+    </section>
+
+    <div class="studio" id="studio" hidden>
+      <aside class="sidebar" id="studio-sidebar">
+        <a class="studio-brand" href="#accueil"><span class="monogram" aria-hidden="true">C’S</span><span>Connec’Sens<small>Studio</small></span></a>
+        <nav aria-label="Navigation du Studio">
+          {navigation.map(item => <a href={`#${item.id}`} data-nav={item.id}><span class="nav-icon" aria-hidden="true">{item.icon}</span>{item.label}</a>)}
+        </nav>
+        <div class="sidebar-bottom">
+          <a href="/fr" target="_blank" rel="noopener">Voir le site <span aria-hidden="true">↗</span></a>
+          <button id="studio-logout" type="button">Déconnexion <span aria-hidden="true">↪</span></button>
+          <span class="studio-credit">O7 Digital</span>
+        </div>
+      </aside>
+      <div class="workspace">
+        <header class="topbar">
+          <button id="mobile-nav" class="button quiet" type="button" aria-expanded="false" aria-controls="studio-sidebar">Menu</button>
+          <p>Studio <span aria-hidden="true">/</span> <strong id="breadcrumb">Vue d’ensemble</strong></p>
+          <span id="account-email" class="account"></span>
+        </header>
+        <main id="studio-main">
+          <section data-panel="accueil">
+            <header class="page-head"><div><h1>Connec’Sens Studio</h1><p>Gère le site, les contacts et les publications depuis ton espace Connec’Sens.</p></div></header>
+            <div class="overview-grid">
+              <a class="card nav-card" href="#site"><span aria-hidden="true">▤</span><h2>Éditeur du site</h2><p>Contenu et aperçu en français, espagnol et anglais.</p></a>
+              <a class="card nav-card" href="#crm"><span aria-hidden="true">◉</span><h2>CRM O7</h2><p>Contacts, opportunités et tâches de Connec’Sens.</p></a>
+              <a class="card nav-card" href="#carte"><span aria-hidden="true">⌘</span><h2>Carte mentale</h2><p>Thèmes, notes et idées de publications.</p></a>
+              <a class="card nav-card" href="#buffer"><span aria-hidden="true">▱</span><h2>Buffer</h2><p>Canaux et brouillons de réseaux sociaux.</p></a>
+            </div>
+          </section>
+
+          <section data-panel="site" hidden>
+            <header class="page-head"><div><h1>Éditeur du site</h1><p>Choisis une page, modifie son contenu et ouvre son aperçu.</p></div></header>
+            <div class="content-layout">
+              <div class="card pages-card">
+                <label for="page-language">Langue</label>
+                <select id="page-language"><option value="fr-FR">Français</option><option value="es-ES">Español</option><option value="en">English</option><option value="">Toutes les langues</option></select>
+                <label for="page-search">Rechercher une page</label>
+                <input id="page-search" type="search" placeholder="Titre ou adresse" />
+                <p id="page-count" class="subtle" role="status"></p>
+                <div class="page-list" id="page-list"></div>
+              </div>
+              <div class="card editor-card">
+                <p id="page-message" class="feedback" role="status">Sélectionne une page.</p>
+                <form id="page-editor" hidden>
+                  <div class="section-top"><div><span id="route-label" class="subtle"></span><h2>Contenu de la page</h2></div><a id="view-page" class="button quiet" target="_blank" rel="noopener">Voir sur le site ↗</a></div>
+                  <label for="page-title">Titre</label><input id="page-title" name="headline" maxlength="400" required />
+                  {['intro', 'article'].map(field => (
+                    <div class="rich-field" data-rich-field={field} hidden={field === 'article'}>
+                      <label id={`${field}-label`}>{field === 'intro' ? 'Introduction' : 'Corps de l’article'}</label>
+                      <div class="toolbar" aria-label="Mise en forme" role="group">
+                        <button type="button" data-command="bold" aria-label="Gras"><b>B</b></button>
+                        <button type="button" data-command="italic" aria-label="Italique"><i>I</i></button>
+                        <button type="button" data-command="insertUnorderedList" aria-label="Liste à puces">• Liste</button>
+                        <button type="button" data-command="formatBlock" data-value="h2">Titre</button>
+                        <button type="button" data-command="formatBlock" data-value="p">Paragraphe</button>
+                      </div>
+                      <div id={`copy-${field}`} class:list={['rich-copy', { 'article-copy': field === 'article' }]} contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby={`${field}-label`}></div>
+                    </div>
+                  ))}
+                  <div class="form-actions"><label>Statut<select name="status"><option value="published">Publié</option><option value="draft">Brouillon</option><option value="archived">Archivé</option></select></label><button class="button quiet" id="preview-toggle" type="button" aria-expanded="false">Aperçu</button><button class="button primary" type="submit">Enregistrer</button></div>
+                </form>
+                <iframe id="page-preview" class="preview" title="Aperçu du site Connec’Sens" hidden></iframe>
+              </div>
+            </div>
+          </section>
+
+          <section data-panel="crm" hidden>
+            <header class="page-head"><div><h1>CRM O7</h1><p>Retrouve le pipeline commercial et les données de ton espace Connec’Sens.</p></div></header>
+            <div class="card">
+              <div class="section-top"><div class="button-group" aria-label="Données CRM"><button class="button quiet" data-resource="clients" type="button" aria-pressed="true">Contacts</button><button class="button quiet" data-resource="deals" type="button" aria-pressed="false">Opportunités</button><button class="button quiet" data-resource="tasks" type="button" aria-pressed="false">Tâches</button></div><button class="button primary" id="crm-add" type="button" disabled>Ajouter</button></div>
+              <p class="feedback" id="crm-message" role="status"></p>
+              <div class="table-wrap" id="crm-records"></div>
+            </div>
+          </section>
+
+          <section data-panel="carte" hidden>
+            <header class="page-head"><div><h1>Carte mentale</h1><p>Prépare tes sujets et tes idées de contenu pour les réseaux sociaux.</p></div></header>
+            <div class="card">
+              <div class="section-top"><label>Carte<select id="map-select"></select></label><button id="map-new" class="button quiet" type="button">Nouvelle carte</button></div>
+              <p class="feedback" id="map-message" role="status"></p>
+              <div id="map-workspace" hidden>
+                <div class="map-grid"><div id="map-nodes" class="map-nodes" aria-label="Thèmes de la carte"></div>
+                  <form id="map-editor" class="map-editor">
+                    <label>Titre de la carte<input name="mapTitle" maxlength="150" required /></label>
+                    <label>Thème<input name="title" maxlength="150" required /></label>
+                    <label>Notes<textarea name="notes" maxlength="12000" rows="6"></textarea></label>
+                    <div class="form-actions"><button type="button" class="button quiet" id="map-add">Ajouter une branche</button><button type="submit" class="button primary">Enregistrer</button></div>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section data-panel="buffer" hidden>
+            <header class="page-head"><div><h1>Buffer</h1><p>Connecte les canaux de Connec’Sens et prépare tes publications.</p></div></header>
+            <p class="feedback" id="buffer-message" role="status"></p>
+            <div class="overview-grid buffer-grid">
+              <div class="card"><h2>Connexion</h2><p id="buffer-connection" class="subtle"></p>
+                <form id="buffer-connect">
+                  <label>Clé API Buffer<input name="apiKey" type="password" autocomplete="off" maxlength="500" required /></label>
+                  <label>Identifiant d’organisation <small>si nécessaire</small><input name="organizationId" maxlength="180" /></label>
+                  <button class="button primary" type="submit">Connecter Buffer</button>
+                </form>
+                <fieldset id="buffer-channels" hidden><legend>Canaux de destination</legend><div id="channels-list"></div></fieldset>
+              </div>
+              <div class="card"><div class="section-top"><h2>Brouillon social</h2><button class="button quiet" id="buffer-new" type="button">Nouveau</button></div>
+                <form id="buffer-draft">
+                  <label>Titre<input name="title" maxlength="180" required /></label>
+                  <label>Texte<textarea name="text" maxlength="5000" rows="6" required></textarea></label>
+                  <label>Image HTTPS <small>facultative</small><input name="mediaUrl" type="url" maxlength="2000" /></label>
+                  <div class="form-actions"><button class="button primary" type="submit">Enregistrer le brouillon</button><button class="button quiet" id="buffer-send" type="button" disabled>Transférer en brouillon à Buffer</button></div>
+                </form>
+              </div>
+              <div class="card buffer-list"><h2>Brouillons du CRM</h2><div id="buffer-drafts" class="page-list"></div></div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+    <dialog id="crm-dialog" class="record-dialog">
+      <form id="crm-form">
+        <div class="section-top"><h2 id="crm-dialog-title">Fiche</h2><button id="crm-close" class="button quiet" type="button" aria-label="Fermer">×</button></div>
+        <div id="crm-fields"></div>
+        <p class="feedback error" id="crm-save-error" role="alert" hidden></p>
+        <button class="button primary" type="submit">Enregistrer</button>
+      </form>
+    </dialog>
+    <script>import '../scripts/studio';</script>
   </body>
 </html>
-<style>
-  :global(*) { box-sizing: border-box; }
-  :global(body) { margin: 0; min-height: 100vh; display: grid; grid-template-columns: minmax(240px, 282px) 1fr; background: #f2f5f8; color: #142c46; font: 15px/1.45 system-ui, sans-serif; }
-  aside { min-width: 0; display: flex; flex-direction: column; gap: 1.75rem; padding: 1.5rem 1rem; background: #fff; border-right: 1px solid #dce4ec; }
-  .brand { display: inline-flex; margin: .25rem .7rem; max-width: 100%; }
-  .brand img { width: min(164px, 100%); height: auto; object-fit: contain; }
-  nav { display: grid; gap: .35rem; }
-  nav button { display: flex; text-align: left; gap: .65rem; align-items: center; width: 100%; padding: .7rem; border: 1px solid transparent; border-radius: .65rem; color: #142c46; background: #fff; font: 650 .9rem system-ui, sans-serif; cursor: pointer; }
-  nav button:hover { background: #f3f6fa; }
-  nav button[aria-pressed="true"] { border-color: #d8e1eb; background: #edf2f7; }
-  nav button small { display: block; margin-top: .16rem; color: #516477; font-weight: 400; font-size: .7rem; }
-  .tool-icon { display: grid; place-items: center; min-width: 1.85rem; height: 1.85rem; border-radius: .55rem; background: #142c46; color: #fff; }
-  a { color: inherit; }
-  .site-link { margin: auto .7rem 0; font-size: .83rem; }
-  main { display: flex; flex-direction: column; gap: 1rem; min-width: 0; padding: 1.5rem; }
-  header { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; }
-  header p { margin: 0; color: #566c7e; font-size: .8rem; }
-  header h1 { margin: .25rem 0 0; font-size: 1.65rem; line-height: 1.25; }
-  header a { flex: none; font-size: .78rem; }
-  iframe { flex: 1; min-height: 76vh; width: 100%; border: 1px solid #dce4ec; border-radius: .85rem; background: #fff; }
-  @media (max-width: 720px) {
-    :global(body) { display: block; }
-    aside { gap: .7rem; border-right: 0; border-bottom: 1px solid #dce4ec; padding: .8rem; }
-    nav { display: flex; overflow-x: auto; }
-    nav button { flex: 0 0 auto; width: auto; white-space: nowrap; }
-    nav button small { display: none; }
-    .site-link { margin: 0 .6rem; }
-    main { padding: .85rem; }
-    header { flex-wrap: wrap; }
-  }
-</style>
-<script>
-  const frame = document.querySelector<HTMLIFrameElement>('#workspace');
-  const title = document.querySelector<HTMLElement>('#workspace-title');
-  const standalone = document.querySelector<HTMLAnchorElement>('#standalone');
-  const buttons = document.querySelectorAll<HTMLButtonElement>('button[data-tool]');
-  for (const button of buttons) {
-    button.addEventListener('click', () => {
-      if (!frame || !title || !standalone || !button.dataset.url || !button.dataset.title) return;
-      for (const candidate of buttons) candidate.setAttribute('aria-pressed', String(candidate === button));
-      frame.src = button.dataset.url;
-      frame.title = button.dataset.title;
-      title.textContent = button.dataset.title;
-      standalone.href = button.dataset.url;
-    });
-  }
-</script>
