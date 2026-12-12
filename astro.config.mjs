@@ -8,8 +8,8 @@ const resolveLocalRoutes = (request, _response, next) => {
 
   if (path === '/es') {
     request.url = '/';
-  } else if (path === '/blog' || path === '/es/blog') {
-    const lastPage = path === '/blog' ? 14 : 12;
+  } else if (path === '/blog' || path === '/es/blog' || path === '/en/blog') {
+    const lastPage = path === '/es/blog' ? 12 : 14;
     const query = url.searchParams.get('721c3133_page') ?? '';
     const page = /^(?:[2-9]|1[0-4])$/.test(query) && Number(query) <= lastPage ? query : '1';
     request.url = `${path}/page/${page}`;

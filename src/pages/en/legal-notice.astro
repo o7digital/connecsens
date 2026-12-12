@@ -1,0 +1,85 @@
+---
+import SiteLayout from '@layouts/SiteLayout.astro';
+import GlobalStyles from '@components/GlobalStyles.astro';
+import PageHead from '@components/PageHead.astro';
+import SiteFooter from '@components/SiteFooter.astro';
+import SiteHeader from '@components/SiteHeader.astro';
+---
+
+<SiteLayout language="en">
+<Fragment slot="head">
+<title> Legal information</title>
+<link rel="alternate" hreflang="x-default" href="https://www.connecsens.com/informations-legales"/>
+<link rel="alternate" hreflang="fr-FR" href="https://www.connecsens.com/informations-legales"/>
+<link rel="alternate" hreflang="es-ES" href="https://www.connecsens.com/es/informations-legales"/>
+<meta content="" property="og:description"/>
+<meta content="" name="twitter:description"/>
+<PageHead page="privacy" />
+<link rel="canonical" href="https://connecsens.vercel.app/en/legal-notice"/>
+<link rel="alternate" hreflang="en" href="https://connecsens.vercel.app/en/legal-notice"/><style is:inline> /* ********** Testimonal cards animation ************/
+        .desc-wrapper {
+            height: 200px;
+            max-height: 200px;
+            overflow: hidden;
+            transition: height 0.4s cubic-bezier(0.4, 0, 0.2, 1), max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .desc-wrapper.expanded {
+            height: auto!important;
+            max-height: 1800px!important;
+            transition: height 0.4s cubic-bezier(0.4, 0, 0.2, 1), max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .more-info {
+            display: none;
+            cursor: pointer;
+        }
+
+        .more-info:hover {
+                color: #E34D27;
+        }
+
+        .more-info.visible {
+            display: block;
+        }
+
+        .more-info.expand::after {
+            content: "Afficher moins";
+        }
+
+        .more-info:not(.expand)::after {
+            content: "Lire plus";
+        }
+
+    </style>
+<!-- ----------------------- Keep this css code to improve the font quality ----------------------- -->
+        <style is:inline>
+          * {
+          -webkit-font-smoothing: antialiased;
+          -moz-osx-font-smoothing: grayscale;
+          -o-font-smoothing: antialiased;
+        }
+        </style>
+<!-- ----------------------- End font quality ----------------------- -->
+
+
+<!-- ----------------------- Start cookieyes banner ----------------------- -->
+
+<!-- ----------------------- End cookieyes banner ----------------------- -->
+
+
+
+
+
+</Fragment>
+
+<div class="page-wrapper">
+<GlobalStyles />
+
+<SiteHeader language="en" currentPath="/en/legal-notice" frenchPath="/informations-legales" spanishPath="/es/informations-legales" />
+<main class="main-wrapper"><section class="section_testimonials"><div class="padding-global padding-section-medium"><div class="container-large"><div class="padding-section-large"><div class="content_body-text"><div class="prose-content"><h1 class="heading-style-h1 is-blue margin-bottom"> Legal information</h1><h2 class="heading-style-h4 is-blue margin-bottom"><strong>Site Editor</strong></h2><p class="text-rich-text">The site <strong>connectsens.com</strong> is published by CONNECSENS,</p><p class="text-rich-text">Simplified share company (SAS) with a share capital of 10 000 €.</p><p class="text-rich-text"><strong>Head Office:</strong> 11 Allée des Beêtres, 78350 Jouy-en-Josas, France.</p><p class="text-rich-text"><strong>Siren:</strong> 523 175 172</p><p class="text-rich-text"><strong>RCS: </strong>Versailles B 523 175 172</p><p class="text-rich-text"><strong>Intra-Community VAT number: </strong>FR53523175172</p><p class="text-rich-text"><strong>NAF code: </strong>7022Z — Business and other management advice.</p><p class="text-rich-text"><strong> President: </strong>Mr Albert Boukhobza</p><p class="text-rich-text"><strong>Contact Email:</strong> a.boukhobza@connecsens.com</p><p>‍</p><p class="text-rich-text hide"><strong> This site is hosted</strong> by <a href="http://softinnov.fr/"><em>Softinnov</em></a><em> SARL</em>, headquartered at 78, rue de Richelieu, 75002 Paris, registered in the Register of Commerce and Companies of Paris, under the number RCS 441204831</p><p class="text-rich-text hide"><strong>Agency of advice and creation of the website Versailles is the</strong><a href="http://www.ventiloman.com/" target="_blank"><em> Ventiloman Talent Network</em></a><em>  whose registered office is located at 12, rue Marcel Pagnol Buc, registered in the Register of Trade and Companies of Versailles, </em> under the number <em>RCS 443155346, Tel.:0 970 466 844 - Advice is provided by </em><a href="https://goo.gl/YGvDAu" target="_blank"><em>Performance seeds</em></a><em>, Brand of the company Ventiloman - Correspondent: </em><a href="https://www.linkedin.com/in/olivierberlingue/" target="_blank"><em>Olivier Berlingué</em></a><em> l </em><a href="http://bit.ly/GPRDV30" target="_blank"><em> Request a 30-minute Free Audit</em></a></p><h2 class="heading-style-h4 is-blue"><strong> Accommodation</strong></h2><p class="text-rich-text">The site is hosted by Vercel Inc.</p><p class="text-rich-text">For more information, please consult the <a href="https://vercel.com/legal/privacy-notice">Vercel Privacy Policy</a>.</p><p>‍</p><h2 class="heading-style-h4 is-blue"><strong> Appropriations</strong></h2><p class="text-rich-text">Site design and construction: <a href="https://www.taramgroup.com/fr"><strong>Taram Group</strong></a></p></div></div></div></div></div></section>
+<section class="section_cta"><div class="padding-section-large relative"><div class="cta27_component"><div class="margin-bottom margin-small"><h2 class="heading-style-h2 is-orange text-centre"><span class="text-span">Book now</span> your 30-minute free strategic call</h2></div><p class="text-size-medium text-align-center max-width-large"> A personalized exchange to clarify your priorities, align your transformation levers, and lay the foundation for tailor-made support.</p><div class="margin-top margin-medium"><div class="button-group is-center"><a href="/en/contact" class="button ui-button"> Planning a first exchange</a></div></div></div><div class="cta27_background-image-wrapper"><div class="div-block-6"></div><div class="image-overlay-layer"></div><img sizes="(max-width: 1575px) 100vw, 1575px" srcset="/assets/media/68064256127a343d8da686ee_Asset-1-1-p-500.png 500w, /assets/media/68064256127a343d8da686ee_Asset-1-1.avif 1575w" alt="" src="/assets/media/68064256127a343d8da686ee_Asset-1-1.avif" loading="lazy" class="cta27_background-image"/></div></div></section></main>
+<SiteFooter language="en" currentPath="/en/legal-notice" />
+</div>
+
+</SiteLayout>

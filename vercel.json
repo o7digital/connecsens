@@ -32,12 +32,27 @@
       "destination": "/es/blog/page/:page"
     },
     {
+      "source": "/en/blog",
+      "has": [
+        {
+          "type": "query",
+          "key": "721c3133_page",
+          "value": "(?<page>[2-9]|1[0-4])"
+        }
+      ],
+      "destination": "/en/blog/page/:page"
+    },
+    {
       "source": "/blog",
       "destination": "/blog/page/1"
     },
     {
       "source": "/es/blog",
       "destination": "/es/blog/page/1"
+    },
+    {
+      "source": "/en/blog",
+      "destination": "/en/blog/page/1"
     }
   ]
 }

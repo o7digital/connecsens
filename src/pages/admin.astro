@@ -1,0 +1,89 @@
+---
+const cms = 'https://directus-production-9d562552.up.railway.app';
+const crm = 'https://crm.o7digitalgroup.com';
+const tools = [
+  { id: 'edition', name: 'Éditeur du site', detail: 'Pages en français, espagnol et anglais', icon: '✎', url: `${cms}/admin/content/site_pages` },
+  { id: 'crm', name: 'CRM O7', detail: 'Contacts, pipeline et suivi de l’activité', icon: '◈', url: `${crm}/crm` },
+  { id: 'mindmap', name: 'Carte mentale', detail: 'Idées et brouillons pour les réseaux sociaux', icon: '✧', url: `${crm}/admin/mindmap` },
+  { id: 'buffer', name: 'Buffer', detail: 'Connexions, canaux et brouillons sociaux', icon: '▱', url: `${crm}/admin/mail` },
+];
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Studio Connec’Sens · O7 Digital</title>
+    <link rel="icon" href="/assets/media/68500da871b0709c09397829_FAVICON-CONNECSENS.png" />
+  </head>
+  <body>
+    <aside>
+      <a class="brand" href="/">
+        <img src="/assets/media/68064326b61c75c3d416e96b_Connec-Sens-logo-horizontal.avif" alt="Connec’Sens" width="164" />
+      </a>
+      <nav aria-label="Outils du studio">
+        {tools.map((tool, index) => (
+          <button data-tool={tool.id} data-url={tool.url} data-title={tool.name} type="button" aria-pressed={index === 0}>
+            <span class="tool-icon" aria-hidden="true">{tool.icon}</span><span>{tool.name}<small>{tool.detail}</small></span>
+          </button>
+        ))}
+      </nav>
+      <a class="site-link" href="/">← Voir le site</a>
+    </aside>
+    <main>
+      <header>
+        <div><p>Connec’Sens · O7 Digital</p><h1 id="workspace-title">Éditeur du site</h1></div>
+        <a id="standalone" href={tools[0].url} target="_blank" rel="noopener noreferrer">Ouvrir dans un nouvel onglet ↗</a>
+      </header>
+      <iframe id="workspace" src={tools[0].url} title={tools[0].name} referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </main>
+  </body>
+</html>
+<style>
+  :global(*) { box-sizing: border-box; }
+  :global(body) { margin: 0; min-height: 100vh; display: grid; grid-template-columns: minmax(240px, 282px) 1fr; background: #f2f5f8; color: #142c46; font: 15px/1.45 system-ui, sans-serif; }
+  aside { min-width: 0; display: flex; flex-direction: column; gap: 1.75rem; padding: 1.5rem 1rem; background: #fff; border-right: 1px solid #dce4ec; }
+  .brand { display: inline-flex; margin: .25rem .7rem; max-width: 100%; }
+  .brand img { width: min(164px, 100%); height: auto; object-fit: contain; }
+  nav { display: grid; gap: .35rem; }
+  nav button { display: flex; text-align: left; gap: .65rem; align-items: center; width: 100%; padding: .7rem; border: 1px solid transparent; border-radius: .65rem; color: #142c46; background: #fff; font: 650 .9rem system-ui, sans-serif; cursor: pointer; }
+  nav button:hover { background: #f3f6fa; }
+  nav button[aria-pressed="true"] { border-color: #d8e1eb; background: #edf2f7; }
+  nav button small { display: block; margin-top: .16rem; color: #516477; font-weight: 400; font-size: .7rem; }
+  .tool-icon { display: grid; place-items: center; min-width: 1.85rem; height: 1.85rem; border-radius: .55rem; background: #142c46; color: #fff; }
+  a { color: inherit; }
+  .site-link { margin: auto .7rem 0; font-size: .83rem; }
+  main { display: flex; flex-direction: column; gap: 1rem; min-width: 0; padding: 1.5rem; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; }
+  header p { margin: 0; color: #566c7e; font-size: .8rem; }
+  header h1 { margin: .25rem 0 0; font-size: 1.65rem; line-height: 1.25; }
+  header a { flex: none; font-size: .78rem; }
+  iframe { flex: 1; min-height: 76vh; width: 100%; border: 1px solid #dce4ec; border-radius: .85rem; background: #fff; }
+  @media (max-width: 720px) {
+    :global(body) { display: block; }
+    aside { gap: .7rem; border-right: 0; border-bottom: 1px solid #dce4ec; padding: .8rem; }
+    nav { display: flex; overflow-x: auto; }
+    nav button { flex: 0 0 auto; width: auto; white-space: nowrap; }
+    nav button small { display: none; }
+    .site-link { margin: 0 .6rem; }
+    main { padding: .85rem; }
+    header { flex-wrap: wrap; }
+  }
+</style>
+<script>
+  const frame = document.querySelector<HTMLIFrameElement>('#workspace');
+  const title = document.querySelector<HTMLElement>('#workspace-title');
+  const standalone = document.querySelector<HTMLAnchorElement>('#standalone');
+  const buttons = document.querySelectorAll<HTMLButtonElement>('button[data-tool]');
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      if (!frame || !title || !standalone || !button.dataset.url || !button.dataset.title) return;
+      for (const candidate of buttons) candidate.setAttribute('aria-pressed', String(candidate === button));
+      frame.src = button.dataset.url;
+      frame.title = button.dataset.title;
+      title.textContent = button.dataset.title;
+      standalone.href = button.dataset.url;
+    });
+  }
+</script>

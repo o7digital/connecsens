@@ -1,0 +1,142 @@
+---
+import { localPath, type SiteLanguage } from '../lib/locale';
+
+interface Props {
+  language: SiteLanguage;
+}
+const { language } = Astro.props;
+const locale = language === 'fr-FR' ? 'fr' : language === 'es-ES' ? 'es' : 'en';
+const copy = {
+  fr: { open: 'Parlons de vos projets', welcome: 'Bonjour, je suis Olivia. Comment puis-je vous aider ?', consent: 'J’accepte le traitement de mes messages pour cette conversation.', message: 'Votre message', send: 'Envoyer', contact: 'Contacter Connec’Sens', privacy: 'Confidentialité', unavailable: 'Olivia est momentanément indisponible. Vous pouvez contacter notre équipe.', close: 'Fermer Olivia' },
+  es: { open: 'Hablemos de tu proyecto', welcome: 'Hola, soy Olivia. ¿En qué puedo ayudarte?', consent: 'Acepto que mis mensajes se procesen para esta conversación.', message: 'Tu mensaje', send: 'Enviar', contact: 'Contactar con Connec’Sens', privacy: 'Privacidad', unavailable: 'Olivia no está disponible por el momento. Puedes contactar con nuestro equipo.', close: 'Cerrar Olivia' },
+  en: { open: 'Let’s talk about your goals', welcome: 'Hello, I’m Olivia. How can I help?', consent: 'I agree to my messages being processed for this conversation.', message: 'Your message', send: 'Send', contact: 'Contact Connec’Sens', privacy: 'Privacy', unavailable: 'Olivia is temporarily unavailable. You can contact our team.', close: 'Close Olivia' },
+}[locale];
+---
+
+<connecsens-olivia data-language={locale} data-unavailable={copy.unavailable}>
+  <section class="olivia-panel" id="olivia-panel" role="dialog" aria-labelledby="olivia-title" hidden>
+    <header class="olivia-header">
+      <span class="olivia-avatar" aria-hidden="true">✧</span>
+      <div><h2 id="olivia-title">Olivia IA <span>3.6</span></h2><p>Connec’Sens · O7 Digital</p></div>
+      <button class="olivia-close" type="button" aria-label={copy.close}>×</button>
+    </header>
+    <div class="olivia-messages" role="log" aria-live="polite"><p>{copy.welcome}</p></div>
+    <p class="olivia-error" role="status" hidden></p>
+    <label class="olivia-consent"><input type="checkbox" />{copy.consent}</label>
+    <form class="olivia-form">
+      <input type="text" required maxlength="4000" autocomplete="off" aria-label={copy.message} placeholder={copy.message} />
+      <button type="submit">{copy.send}</button>
+    </form>
+    <div class="olivia-links"><a href={localPath('/conctact',language)}>{copy.contact}</a><a href={localPath('/politique-de-confidentialite',language)}>{copy.privacy}</a></div>
+  </section>
+  <button class="olivia-toggle" type="button" aria-controls="olivia-panel" aria-expanded="false">
+    <span>{copy.open}</span><svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-3.6-.8L4 21l1.8-4.7A8.5 8.5 0 1 1 21 11.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8 11.5h8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+  </button>
+</connecsens-olivia>
+
+<style>
+  connecsens-olivia { position: fixed; z-index: 1050; right: 1.5rem; bottom: 1.5rem; color: #152e4a; font: 15px/1.45 Arial, sans-serif; }
+  connecsens-olivia [hidden] { display: none; }
+  connecsens-olivia button { font: inherit; cursor: pointer; }
+  .olivia-toggle { display: flex; align-items: center; justify-content: center; gap: .9rem; margin-left: auto; border: 1px solid #ffffff22; border-radius: 2rem; padding: .9rem 1.1rem; background: linear-gradient(145deg, #253e5d, #142a43); color: #fff; box-shadow: 0 10px 34px #142a4340; }
+  .olivia-panel { position: absolute; right: 0; bottom: 4.6rem; display: flex; flex-direction: column; width: 405px; max-width: calc(100vw - 2rem); height: min(570px, calc(100dvh - 7rem)); border: 1px solid #dbe2e8; border-radius: 1.15rem; overflow: hidden; background: #fff; box-shadow: 0 16px 48px #142a433c; }
+  .olivia-header { display: flex; align-items: center; gap: .7rem; padding: 1rem; background: linear-gradient(145deg, #253e5d, #142a43); color: #fff; }
+  .olivia-avatar { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border: 1px solid #ffffff35; border-radius: 50%; background: #ffffff1a; color: #ffaf9e; font-size: 1.35rem; }
+  .olivia-header h2 { margin: 0; color: inherit; font: 700 1rem Arial, sans-serif; }
+  .olivia-header h2 span { font-size: .75rem; color: #ffb8a9; }
+  .olivia-header p { margin: .2rem 0 0; opacity: .8; font-size: .72rem; }
+  .olivia-close { border: 0; margin-left: auto; padding: .25rem .6rem; background: #ffffff1a; color: #fff; border-radius: 50%; }
+  .olivia-messages { flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: .65rem; padding: 1rem; background: #f3f6f8; }
+  .olivia-messages p { margin: 0; padding: .7rem .85rem; max-width: 90%; border-radius: .85rem; background: #fff; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .olivia-messages p:global(.olivia-user) { align-self: flex-end; background: #152e4a; color: #fff; }
+  .olivia-consent { display: flex; gap: .45rem; align-items: flex-start; margin: 0; padding: .65rem .9rem 0; color: #455767; font-size: .75rem; font-weight: 400; }
+  .olivia-consent input { margin: .1rem 0 0; }
+  .olivia-form { display: flex; gap: .45rem; padding: .65rem .9rem; margin: 0; }
+  .olivia-form input { min-width: 0; flex: 1; padding: .6rem; border: 1px solid #dbe2e8; border-radius: .6rem; font: inherit; }
+  .olivia-form button { padding: .55rem .75rem; border: 0; border-radius: .6rem; color: #fff; background: #152e4a; }
+  .olivia-form button:disabled { cursor: default; opacity: .5; }
+  .olivia-links { display: flex; justify-content: space-between; gap: .45rem; padding: 0 .9rem .75rem; font-size: .75rem; }
+  .olivia-error { margin: 0; padding: .5rem .9rem; background: #fff1ed; color: #803321; font-size: .8rem; }
+  @media (max-width: 520px) { connecsens-olivia { right: 1rem; bottom: 1rem; } .olivia-panel { height: min(500px, calc(100dvh - 6rem)); } }
+</style>
+
+<script>
+  class ConnecSensOlivia extends HTMLElement {
+    connectedCallback() {
+      const panel = this.querySelector<HTMLElement>('.olivia-panel');
+      const toggle = this.querySelector<HTMLButtonElement>('.olivia-toggle');
+      const close = this.querySelector<HTMLButtonElement>('.olivia-close');
+      const messages = this.querySelector<HTMLElement>('.olivia-messages');
+      const form = this.querySelector<HTMLFormElement>('.olivia-form');
+      const input = form?.querySelector<HTMLInputElement>('input');
+      const send = form?.querySelector<HTMLButtonElement>('button');
+      const consent = this.querySelector<HTMLInputElement>('.olivia-consent input');
+      const error = this.querySelector<HTMLElement>('.olivia-error');
+      if (!panel || !toggle || !close || !messages || !form || !input || !send || !consent || !error) return;
+
+      const conversationId = crypto.randomUUID();
+      let identity = '';
+      let busy = false;
+
+      const setOpen = (open: boolean) => {
+        panel.hidden = !open;
+        toggle.setAttribute('aria-expanded', String(open));
+        if (open) (consent.checked ? input : consent).focus();
+        else toggle.focus();
+      };
+      const addMessage = (text: string, fromVisitor = false) => {
+        const message = document.createElement('p');
+        if (fromVisitor) message.className = 'olivia-user';
+        message.textContent = text;
+        messages.append(message);
+        messages.scrollTop = messages.scrollHeight;
+      };
+      const update = () => { send.disabled = busy || !consent.checked; };
+
+      toggle.addEventListener('click', () => setOpen(panel.hidden));
+      close.addEventListener('click', () => setOpen(false));
+      panel.addEventListener('keydown', event => { if (event.key === 'Escape') setOpen(false); });
+      consent.addEventListener('change', update);
+      update();
+
+      form.addEventListener('submit', async event => {
+        event.preventDefault();
+        const message = input.value.trim();
+        if (!message || busy || !consent.checked) return;
+        busy = true;
+        update();
+        error.hidden = true;
+        messages.setAttribute('aria-busy', 'true');
+        try {
+          const getSession = async () => {
+            const response = await fetch('/api/olivia?action=session');
+            if (!response.ok) throw new Error('Session unavailable');
+            identity = (await response.json()).identity;
+          };
+          if (!identity) await getSession();
+          const request = () => fetch('/api/olivia?action=chat', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-Olivia-Widget-Identity': identity },
+            body: JSON.stringify({ message, consent: consent.checked, conversationId, language: this.dataset.language }),
+          });
+          let response = await request();
+          if (response.status === 401) { await getSession(); response = await request(); }
+          if (!response.ok) throw new Error('Chat unavailable');
+          const data = await response.json();
+          if (typeof data.reply !== 'string' || !data.reply.trim()) throw new Error('Reply missing');
+          addMessage(message, true);
+          addMessage(data.reply);
+          input.value = '';
+        } catch {
+          error.textContent = this.dataset.unavailable ?? '';
+          error.hidden = false;
+        } finally {
+          busy = false;
+          messages.removeAttribute('aria-busy');
+          update();
+        }
+      });
+    }
+  }
+  if (!customElements.get('connecsens-olivia')) customElements.define('connecsens-olivia', ConnecSensOlivia);
+</script>

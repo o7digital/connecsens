@@ -1,0 +1,270 @@
+---
+import SiteLayout from '@layouts/SiteLayout.astro';
+import BlogPagination from '@components/BlogPagination.astro';
+import BlogRipple from '@components/BlogRipple.astro';
+import GlobalStyles from '@components/GlobalStyles.astro';
+import PageHead from '@components/PageHead.astro';
+import SiteFooter from '@components/SiteFooter.astro';
+import SiteHeader from '@components/SiteHeader.astro';
+---
+
+<SiteLayout language="en">
+<Fragment slot="head">
+<title> Discover our inspiring blogs – Connect</title>
+<link rel="alternate" hreflang="x-default" href="https://www.connecsens.com/blog"/>
+<link rel="alternate" hreflang="fr-FR" href="https://www.connecsens.com/blog"/>
+<link rel="alternate" hreflang="es-ES" href="https://www.connecsens.com/blog"/>
+<meta content="Explore our enriching articles on leadership, strategy, collective performance and organizational transformation.  Concrete resources for committed leaders." name="description"/>
+<meta content="Connec’Sens Blog – Resources for leaders in search of transformation" property="og:title"/>
+<meta content="Access inspiring and professional content to evolve in your leadership and corporate strategy practices. Connect, Sens guides you with expertise and humanity." property="og:description"/>
+<meta content="https://connecsens.vercel.app/assets/media/684951c0e4ef96825eeb5d73_20250611_1350_Bureau-Moderne-Inspirant_simple_compose_01jxf68tsrfnr836wwafezcx9b-1-1-.png" property="og:image"/>
+<meta content="Connec’Sens Blog – Resources for leaders in search of transformation" name="twitter:title"/>
+<meta content="Access inspiring and professional content to evolve in your leadership and corporate strategy practices. Connect, Sens guides you with expertise and humanity." name="twitter:description"/>
+<meta property="og:type" content="website"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<PageHead page="blog" />
+<link rel="canonical" href="https://connecsens.vercel.app/en/blog"/>
+<link rel="alternate" hreflang="en" href="https://connecsens.vercel.app/en/blog"/>
+<script is:inline type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Blog",
+  "name": "Blog Connec'Sens",
+  "description": "Explorez nos articles enrichissants sur le leadership, la stratégie, la performance collective et la transformation des organisations. Des ressources concrètes pour dirigeants engagés.",
+  "url": "/blog",
+  "inLanguage": "en",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Connec'Sens",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://connecsens.vercel.app/assets/media/68500f54c63fb2dafb036e77_HORIZONTAL-CONNECSENS.png"
+    },
+    "sameAs": [
+      "https://www.linkedin.com/company/connec-sens/",
+      "https://www.youtube.com/ConnecSens"
+    ]
+  },
+  "blogPost": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Story 6 - Diriger par la posture et la confiance pour transformer les organisations",
+      "description": "La posture du dirigeant est un levier stratégique majeur. Tenue, regard et questions ouvertes renforcent la confiance relationnelle et organisationnelle, facilitent l'engagement et soutiennent les transformations. Cet article explore les fondamentaux pour incarner une vision crédible, créer des relations authentiques et co-construire une stratégie durable.",
+      "url": "/articles-de-blog/story-6-diriger-par-la-posture-et-la-confiance-pour-transformer-les-organisations",
+      "datePublished": "2025-11-27",
+      "inLanguage": "en",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://connecsens.vercel.app/assets/media/69282d1fc2602743063d1c73_image-story-6.avif",
+        "caption": "Dirigeant en posture confiante devant son équipe, incarnant leadership et confiance organisationnelle"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Connec'Sens",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://connecsens.vercel.app/assets/media/68500f54c63fb2dafb036e77_HORIZONTAL-CONNECSENS.png"
+        }
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Story 5 - Dirigeants: transformez la concurrence en opportunité avec la Stratégie Océan Bleu et l'expertise Connec'Sens",
+      "description": "Dans un marché saturé, la Stratégie Océan Bleu permet aux dirigeants de créer un espace stratégique sans concurrence. Connec'Sens accompagne les organisations pour redéfinir leur marché, innover grâce à l'intelligence collective et exécuter une stratégie agile et durable. Un guide structuré pour transformer la compétition en opportunité et ouvrir la voie à une croissance différenciante.",
+      "url": "/articles-de-blog/story-5-dirigeants-transformez-la-concurrence-en-opportunite-avec-la-strategie-ocean-bleu-et-lexpertise-connecsens",
+      "datePublished": "2025-11-27",
+      "inLanguage": "en",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://connecsens.vercel.app/assets/media/6928293e4af1942fae0b6786_image-story-5.avif",
+        "caption": "Dirigeant naviguant vers un océan bleu symbolisant opportunité et stratégie d'entreprise innovante."
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Connec'Sens",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://connecsens.vercel.app/assets/media/68500f54c63fb2dafb036e77_HORIZONTAL-CONNECSENS.png"
+        }
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Story 4 - De la vision à l'action: stratégies gagnantes en France, Espagne et Mexique avec Connec'Sens",
+      "description": "Connec'Sens aide les dirigeants à franchir le cap entre efficacité et stratégie. À travers des exemples concrets (Lacoste, Zara, Value-Mart), découvrez comment aligner vos activités, différencier votre offre et créer un avantage compétitif durable sur trois marchés-clés: France, Espagne et Mexique.",
+      "url": "/articles-de-blog/de-la-vision-a-laction-strategies-gagnantes-en-france-espagne-et-mexique-avec-connecsens",
+      "datePublished": "2025-10-31",
+      "inLanguage": "en",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://connecsens.vercel.app/assets/media/6904954467f1b377f6b7b691_yGVqInVl1Izfp91113tmI.avif",
+        "caption": "Dirigeant en réunion stratégique devant une carte reliant France, Espagne et Mexique avec Connec'Sens"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Connec'Sens",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://connecsens.vercel.app/assets/media/68500f54c63fb2dafb036e77_HORIZONTAL-CONNECSENS.png"
+        }
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Story 3 - Construire une stratégie gagnante - Du cap à l'action: l'art de rester clair, agile et fédérateur",
+      "url": "/articles-de-blog/story-3-construire-une-strategie-gagnante-du-cap-a-laction",
+      "inLanguage": "en",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://connecsens.vercel.app/assets/media/68f7773fc3de976a614888b8_construire-une-strategie-gagnante-du-cap-a-laction.avif",
+        "caption": "Équipe de professionnels collaborant autour d'un plan stratégique, illustrant la clarté, l'agilité et la mobilisation collective dans la mise en œuvre d'une stratégie gagnante."
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Connec'Sens",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://connecsens.vercel.app/assets/media/68500f54c63fb2dafb036e77_HORIZONTAL-CONNECSENS.png"
+        }
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Développez votre leadership avec Best Buy – Épisode 2",
+      "url": "/articles-de-blog/developpez-votre-leadership-avec-best-buy-episode-2",
+      "inLanguage": "en",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://connecsens.vercel.app/assets/media/68dd21dbacfd41a1f58b607c_2022-04-27-Connecsens-CSstory-3-BestBuy-Ep.2.avif",
+        "caption": "Un grand groupe de personnes construit ensemble une charpente en bois, symbole de collaboration et de leadership collectif, avec le logo Best Buy en avant-plan."
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Connec'Sens",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://connecsens.vercel.app/assets/media/68500f54c63fb2dafb036e77_HORIZONTAL-CONNECSENS.png"
+        }
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Story 2 - Le leadership génératif: aligner la tête, le cœur et les mains pour transformer durablement",
+      "url": "/articles-de-blog/le-leadership-generatif-aligner-la-tete-le-coeur-et-les-mains-pour-transformer-durablement",
+      "inLanguage": "en",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://connecsens.vercel.app/assets/media/68dd138985b9d2278ae12512_Leadership-generatif-aligner-la-tete-le-cur-et-les-mains-pour-transformer-durablement-1-.avif",
+        "caption": "Photo réaliste de trois personnes au travail, enrichie de symboles visuels: un cerveau pour la vision, un cœur pour l'empathie et une main pour l'action, illustrant le leadership génératif."
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Connec'Sens",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://connecsens.vercel.app/assets/media/68500f54c63fb2dafb036e77_HORIZONTAL-CONNECSENS.png"
+        }
+      }
+    }
+  ]
+}
+</script><style is:inline> /* ********** Testimonal cards animation ************/
+        .desc-wrapper {
+            height: 200px;
+            max-height: 200px;
+            overflow: hidden;
+            transition: height 0.4s cubic-bezier(0.4, 0, 0.2, 1), max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .desc-wrapper.expanded {
+            height: auto!important;
+            max-height: 1800px!important;
+            transition: height 0.4s cubic-bezier(0.4, 0, 0.2, 1), max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .more-info {
+            display: none;
+            cursor: pointer;
+        }
+
+        .more-info:hover {
+                color: #E34D27;
+        }
+
+        .more-info.visible {
+            display: block;
+        }
+
+        .more-info.expand::after {
+            content: "Afficher moins";
+        }
+
+        .more-info:not(.expand)::after {
+            content: "Lire plus";
+        }
+
+    </style>
+<!-- ----------------------- Keep this css code to improve the font quality ----------------------- -->
+        <style is:inline>
+          * {
+          -webkit-font-smoothing: antialiased;
+          -moz-osx-font-smoothing: grayscale;
+          -o-font-smoothing: antialiased;
+        }
+        </style>
+<!-- ----------------------- End font quality ----------------------- -->
+
+
+<!-- ----------------------- Start cookieyes banner ----------------------- -->
+
+<!-- ----------------------- End cookieyes banner ----------------------- -->
+
+
+
+
+
+</Fragment>
+
+<div class="page-wrapper">
+<GlobalStyles />
+
+<SiteHeader language="en" currentPath="/en/blog" frenchPath="/blog" spanishPath="/es/blog" />
+<main class="main-wrapper"><header id="blog-header-3" class="section_highlight"><div class="padding-global"><div class="container-large"><div class="padding-section-large"><div class="div-block-11"><div class="blog3_component"><div class="margin-bottom margin-xxlarge"><div class="text-align-center"><div class="max-width-large align-center"><div class="flex-blog-title margin-small"><BlogRipple /><h1 class="heading-style-h1 is-blue text-align-center"> Discover <br/> our inspiring blog</h1></div><p class="text-size-medium">Explore rewarding articles for your personal development</p></div></div></div><div class="blog3_content"><div class="category-filter-menu is-center"><a href="#blog-header-3" class="category-filter-link inline-block"><div>View all</div></a><a href="#" class="category-filter-link inline-block"><div> Leadership</div></a><a href="#" class="category-filter-link inline-block"><div> Growth strategies</div></a><a href="#" class="category-filter-link inline-block"><div>Human resources</div></a></div><div class="blog3_list-wrapper"><div class="layout-grid blog3_list"><div class="collection-list-wrapper six-items content-list"><div role="list" class="content-items grid-row"><div role="listitem" class="collection-item-3 content-item grid-column grid-column-third"><div class="blog35_item margin-bottom"><a aria-label="Read the article." href="/en/articles/accompagnement-strategique-repreneur-entreprise-6-premiers-mois" class="blog35_item-link inline-block"><div class="blog3_image-wrapper"><img alt=" Strategic support company sponsor: structure the first 6 months of ownership" loading="lazy" src="/assets/media/6aed90bae3a4a4c2aca193d1_accompagnement-strategique-repreneur-entreprise-6--1200x630.jpg" sizes="(max-width: 479px) 100vw, (max-width: 767px) 46vw, (max-width: 991px) 14vw, 16vw" srcset="/assets/media/6aed90bae3a4a4c2aca193d1_accompagnement-strategique-repreneur-entreprise-6--1200x630-p-500.jpg 500w, /assets/media/6aed90bae3a4a4c2aca193d1_accompagnement-strategique-repreneur-entreprise-6--1200x630-p-800.jpg 800w, /assets/media/6aed90bae3a4a4c2aca193d1_accompagnement-strategique-repreneur-entreprise-6--1200x630-p-1080.jpg 1080w, /assets/media/6aed90bae3a4a4c2aca193d1_accompagnement-strategique-repreneur-entreprise-6--1200x630.jpg 1200w" class="blog3_image"/></div><div class="blog3_item-content"><div class="blog3_item-content-top"><div class="margin-bottom margin-xxsmall"><h2 class="heading-style-h5 is-orange"> Strategic support from a company owner: the first 6 months that determine everything</h2></div><div class="text-size-regular-3">Corporate Reseller: The first 6 months set your credibility, governance and value creation path.  This guide sets out a concrete framework for the three critical projects — posture, transitional governance, team alignment — to avoid costly errors.</div></div><div class="margin-top margin-small"><div class="blog3_author-wrapper"><div class="blog3_author-text"><div class="blog3_date-wrapper"><div id="November 6, 2026" class="text-size-small">6/11/2026</div></div></div></div></div></div></a></div></div><div role="listitem" class="collection-item-3 content-item grid-column grid-column-third"><div class="blog35_item margin-bottom"><a aria-label="Read the article." href="/en/articles/leadership-partage-definition-benefices-conditions-mise-en-place" class="blog35_item-link inline-block"><div class="blog3_image-wrapper"><img alt=" Leadership team at a working meeting around structured shared leadership" loading="lazy" src="/assets/media/6acfa65b97332d7439962564_leadership-partage-definition-benefices-conditions-1200x630.jpg" sizes="(max-width: 479px) 100vw, (max-width: 767px) 46vw, (max-width: 991px) 14vw, 16vw" srcset="/assets/media/6acfa65b97332d7439962564_leadership-partage-definition-benefices-conditions-1200x630-p-500.jpg 500w, /assets/media/6acfa65b97332d7439962564_leadership-partage-definition-benefices-conditions-1200x630-p-800.jpg 800w, /assets/media/6acfa65b97332d7439962564_leadership-partage-definition-benefices-conditions-1200x630-p-1080.jpg 1080w, /assets/media/6acfa65b97332d7439962564_leadership-partage-definition-benefices-conditions-1200x630.jpg 1200w" class="blog3_image"/></div><div class="blog3_item-content"><div class="blog3_item-content-top"><div class="margin-bottom margin-xxsmall"><h2 class="heading-style-h5 is-orange"> Shared leadership: what it really is, what it changes, and how to put it in place without losing course</h2></div><div class="text-size-regular-3"> Shared leadership is a way of working where decision-making capacity is distributed across the leadership team.  This guide clarifies what it really is, the concrete benefits for the leader, and the three conditions for putting it in place without losing coherence.</div></div><div class="margin-top margin-small"><div class="blog3_author-wrapper"><div class="blog3_author-text"><div class="blog3_date-wrapper"><div id="October 14, 2026" class="text-size-small">14/10/2026</div></div></div></div></div></div></a></div></div><div role="listitem" class="collection-item-3 content-item grid-column grid-column-third"><div class="blog35_item margin-bottom"><a aria-label="Read the article." href="/en/articles/accompagnement-strategique-equipe-dirigeante-performance-collective" class="blog35_item-link inline-block"><div class="blog3_image-wrapper"><img alt=" Strategic support management team in Codir meeting around collective decisions" loading="lazy" src="/assets/media/6acfa4349a12188642613f2d_accompagnement-strategique-equipe-dirigeante-perfo-1200x630.jpg" sizes="(max-width: 479px) 100vw, (max-width: 767px) 46vw, (max-width: 991px) 14vw, 16vw" srcset="/assets/media/6acfa4349a12188642613f2d_accompagnement-strategique-equipe-dirigeante-perfo-1200x630-p-500.jpg 500w, /assets/media/6acfa4349a12188642613f2d_accompagnement-strategique-equipe-dirigeante-perfo-1200x630-p-800.jpg 800w, /assets/media/6acfa4349a12188642613f2d_accompagnement-strategique-equipe-dirigeante-perfo-1200x630-p-1080.jpg 1080w, /assets/media/6acfa4349a12188642613f2d_accompagnement-strategique-equipe-dirigeante-perfo-1200x630.jpg 1200w" class="blog3_image"/></div><div class="blog3_item-content"><div class="blog3_item-content-top"><div class="margin-bottom margin-xxsmall"><h2 class="heading-style-h5 is-orange"> Strategic support for a leadership team: what this changes in practice on collective performance</h2></div><div class="text-size-regular-3">Your Codir is competent, but decisions drag, execution picks up and real subjects are avoided.  This guide shows what changes a structured strategic accompaniment on the collective performance of a leadership team — decisions, execution, governance.</div></div><div class="margin-top margin-small"><div class="blog3_author-wrapper"><div class="blog3_author-text"><div class="blog3_date-wrapper"><div id="October 14, 2026" class="text-size-small">14/10/2026</div></div></div></div></div></div></a></div></div></div></div></div></div></div></div></div></div></div></div></header><section class="section_all-blog-post"><div class="article-list-wrapper" id="articles"><div class="rl-padding-global-2"><div class="rl-container-large-2"><div class="rl-padding-section-large-2"><div class="text-align-center"><div class="max-width-large align-center"><div class="margin-bottom margin-small"><h2 class="heading-style-h2 is-blue"> Latest Blog posts</h2></div><p class="text-size-medium">Check out our latest articles on leadership.</p></div></div><div class="article-list-content"><div id="grid-item-ca9825a0-1f0b-ce6b-0259-762a95b53e93-95b53e82" class="fs-cms_wrapper content-list"><div role="list" class="fs-card_list content-items"><div role="listitem" class="fs-cms_item content-item"><div class="blog34_item margin-bottom"><a aria-label="Read the article" href="/en/articles/coaching-codir-prise-de-decision-collective-sortir-blocages" class="layout250_item inline-block"><div class="margin-bottom margin-small"><div class="blog34_image-wrapper"><img alt="Codir Coaching focused on collective decision-making in the management committee" loading="lazy" src="/assets/media/69ef2ceef5c8a729f5d3fd9d_coaching-codir-prise-de-decision-collective-sortir-1200x630.jpg" sizes="100vw" srcset="/assets/media/69ef2ceef5c8a729f5d3fd9d_coaching-codir-prise-de-decision-collective-sortir-1200x630-p-500.jpg 500w, /assets/media/69ef2ceef5c8a729f5d3fd9d_coaching-codir-prise-de-decision-collective-sortir-1200x630-p-800.jpg 800w, /assets/media/69ef2ceef5c8a729f5d3fd9d_coaching-codir-prise-de-decision-collective-sortir-1200x630-p-1080.jpg 1080w, /assets/media/69ef2ceef5c8a729f5d3fd9d_coaching-codir-prise-de-decision-collective-sortir-1200x630.jpg 1200w" class="blog34_image"/></div></div><div class="blog-card_text"><div class="margin-bottom margin-xxsmall"><h3 id="Coaching de Codir et prise de décision collective: comment sortir des blocages au plus haut niveau" class="heading-style-h5">Codir coaching and collective decision-making: how to break blockages at the highest level</h3></div><div class="margin-top margin-small"><div class="button-group"><div class="button is-link is-icon"><div>Read more</div><div class="icon-embed-xxsmall embedded-content"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M6 3L11 8L6 13" stroke="CurrentColor" stroke-width="1.5"/>
+</svg></div></div></div></div></div></a></div></div><div role="listitem" class="fs-cms_item content-item"><div class="blog34_item margin-bottom"><a aria-label="Read the article" href="/en/articles/leadership-partage-definition-principes-mise-en-oeuvre" class="layout250_item inline-block"><div class="margin-bottom margin-small"><div class="blog34_image-wrapper"><img alt=" Director and CODIR team in a strategic meeting around shared leadership" loading="lazy" src="/assets/media/69e5c862bdc8e940d98f191f_leadership-partage-definition-principes-mise-en-oe-1200x630.jpg" sizes="100vw" srcset="/assets/media/69e5c862bdc8e940d98f191f_leadership-partage-definition-principes-mise-en-oe-1200x630-p-500.jpg 500w, /assets/media/69e5c862bdc8e940d98f191f_leadership-partage-definition-principes-mise-en-oe-1200x630-p-800.jpg 800w, /assets/media/69e5c862bdc8e940d98f191f_leadership-partage-definition-principes-mise-en-oe-1200x630-p-1080.jpg 1080w, /assets/media/69e5c862bdc8e940d98f191f_leadership-partage-definition-principes-mise-en-oe-1200x630.jpg 1200w" class="blog34_image"/></div></div><div class="blog-card_text"><div class="margin-bottom margin-xxsmall"><h3 id="Leadership partagé: définition, principes et mise en œuvre concrète pour votre organisation" class="heading-style-h5"> Shared leadership: definition, principles and concrete implementation for your organization</h3></div><div class="margin-top margin-small"><div class="button-group"><div class="button is-link is-icon"><div>Read more</div><div class="icon-embed-xxsmall embedded-content"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M6 3L11 8L6 13" stroke="CurrentColor" stroke-width="1.5"/>
+</svg></div></div></div></div></div></a></div></div><div role="listitem" class="fs-cms_item content-item"><div class="blog34_item margin-bottom"><a aria-label="Read the article" href="/en/articles/actualites-coaching-dirigeant-2026-nouvelles-pratiques-mutations-leadership-executif" class="layout250_item inline-block"><div class="margin-bottom margin-small"><div class="blog34_image-wrapper"><img alt=" Lead in strategic coaching session on new leadership practices in 2026" loading="lazy" src="/assets/media/69e5c4a021ca688760f13a24_actualites-coaching-dirigeant-2026-nouvelles-prati-1200x630.jpg" sizes="100vw" srcset="/assets/media/69e5c4a021ca688760f13a24_actualites-coaching-dirigeant-2026-nouvelles-prati-1200x630-p-500.jpg 500w, /assets/media/69e5c4a021ca688760f13a24_actualites-coaching-dirigeant-2026-nouvelles-prati-1200x630-p-800.jpg 800w, /assets/media/69e5c4a021ca688760f13a24_actualites-coaching-dirigeant-2026-nouvelles-prati-1200x630-p-1080.jpg 1080w, /assets/media/69e5c4a021ca688760f13a24_actualites-coaching-dirigeant-2026-nouvelles-prati-1200x630.jpg 1200w" class="blog34_image"/></div></div><div class="blog-card_text"><div class="margin-bottom margin-xxsmall"><h3 id="Actualités du coaching de dirigeant en 2026: nouvelles pratiques et mutations du leadership exécutif" class="heading-style-h5"> Leadership coaching news in 2026: new practices and changes in executive leadership</h3></div><div class="margin-top margin-small"><div class="button-group"><div class="button is-link is-icon"><div>Read more</div><div class="icon-embed-xxsmall embedded-content"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M6 3L11 8L6 13" stroke="CurrentColor" stroke-width="1.5"/>
+</svg></div></div></div></div></div></a></div></div><div role="listitem" class="fs-cms_item content-item"><div class="blog34_item margin-bottom"><a aria-label="Read the article" href="/en/articles/intelligence-collective-definition-exemples-concrets-applications-entreprise" class="layout250_item inline-block"><div class="margin-bottom margin-small"><div class="blog34_image-wrapper"><img alt="Management team in group work session structured around a strategic decision" loading="lazy" src="/assets/media/69e5c2115bfb3e70c5c78345_intelligence-collective-definition-exemples-concre-1200x630.jpg" sizes="100vw" srcset="/assets/media/69e5c2115bfb3e70c5c78345_intelligence-collective-definition-exemples-concre-1200x630-p-500.jpg 500w, /assets/media/69e5c2115bfb3e70c5c78345_intelligence-collective-definition-exemples-concre-1200x630-p-800.jpg 800w, /assets/media/69e5c2115bfb3e70c5c78345_intelligence-collective-definition-exemples-concre-1200x630-p-1080.jpg 1080w, /assets/media/69e5c2115bfb3e70c5c78345_intelligence-collective-definition-exemples-concre-1200x630.jpg 1200w" class="blog34_image"/></div></div><div class="blog-card_text"><div class="margin-bottom margin-xxsmall"><h3 id="Intelligence collective: définition, exemples concrets et applications en entreprise" class="heading-style-h5"> Collective intelligence: definition, concrete examples and enterprise applications</h3></div><div class="margin-top margin-small"><div class="button-group"><div class="button is-link is-icon"><div>Read more</div><div class="icon-embed-xxsmall embedded-content"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M6 3L11 8L6 13" stroke="CurrentColor" stroke-width="1.5"/>
+</svg></div></div></div></div></div></a></div></div><div role="listitem" class="fs-cms_item content-item"><div class="blog34_item margin-bottom"><a aria-label="Read the article" href="/en/articles/coaching-dirigeant-prise-de-decision-strategique-sortir-isolement" class="layout250_item inline-block"><div class="margin-bottom margin-small"><div class="blog34_image-wrapper"><img alt=" Lead in strategic thinking at a Connec&#x27;Sens leadership coaching session" loading="lazy" src="/assets/media/69e5bcd9f6d019964efafcf2_coaching-dirigeant-prise-de-decision-strategique-s-1200x630.jpg" sizes="100vw" srcset="/assets/media/69e5bcd9f6d019964efafcf2_coaching-dirigeant-prise-de-decision-strategique-s-1200x630-p-500.jpg 500w, /assets/media/69e5bcd9f6d019964efafcf2_coaching-dirigeant-prise-de-decision-strategique-s-1200x630-p-800.jpg 800w, /assets/media/69e5bcd9f6d019964efafcf2_coaching-dirigeant-prise-de-decision-strategique-s-1200x630-p-1080.jpg 1080w, /assets/media/69e5bcd9f6d019964efafcf2_coaching-dirigeant-prise-de-decision-strategique-s-1200x630.jpg 1200w" class="blog34_image"/></div></div><div class="blog-card_text"><div class="margin-bottom margin-xxsmall"><h3 id="Coaching de dirigeant et prise de décision stratégique: comment sortir de l&#x27;isolement au sommet" class="heading-style-h5"> Leadership Coaching and Strategic Decision Making: How to Get Out of Isolation at the Top</h3></div><div class="margin-top margin-small"><div class="button-group"><div class="button is-link is-icon"><div>Read more</div><div class="icon-embed-xxsmall embedded-content"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M6 3L11 8L6 13" stroke="CurrentColor" stroke-width="1.5"/>
+</svg></div></div></div></div></div></a></div></div><div role="listitem" class="fs-cms_item content-item"><div class="blog34_item margin-bottom"><a aria-label="Read the article" href="/en/articles/coaching-codir-intelligence-collective-performance-equipe-dirigeante" class="layout250_item inline-block"><div class="margin-bottom margin-small"><div class="blog34_image-wrapper"><img alt="Codir coaching and collective intelligence to activate the performance of the leadership team" loading="lazy" src="/assets/media/69e5b7d325d9e815e91e995c_coaching-codir-intelligence-collective-performance-1200x630.jpg" sizes="100vw" srcset="/assets/media/69e5b7d325d9e815e91e995c_coaching-codir-intelligence-collective-performance-1200x630-p-500.jpg 500w, /assets/media/69e5b7d325d9e815e91e995c_coaching-codir-intelligence-collective-performance-1200x630-p-800.jpg 800w, /assets/media/69e5b7d325d9e815e91e995c_coaching-codir-intelligence-collective-performance-1200x630-p-1080.jpg 1080w, /assets/media/69e5b7d325d9e815e91e995c_coaching-codir-intelligence-collective-performance-1200x630.jpg 1200w" class="blog34_image"/></div></div><div class="blog-card_text"><div class="margin-bottom margin-xxsmall"><h3 id="Coaching de Codir et intelligence collective: comment activer la performance collective de votre équipe dirigeante" class="heading-style-h5">Codir Coaching and Collective Intelligence: How to Activate the Collective Performance of Your Leadership Team</h3></div><div class="margin-top margin-small"><div class="button-group"><div class="button is-link is-icon"><div>Read more</div><div class="icon-embed-xxsmall embedded-content"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M6 3L11 8L6 13" stroke="CurrentColor" stroke-width="1.5"/>
+</svg></div></div></div></div></div></a></div></div></div><BlogPagination page={7} total={14} base="/en/blog" /></div></div></div></div></div></div></section>
+<section class="section_cta"><div class="padding-section-large relative"><div class="cta27_component"><div class="margin-bottom margin-small"><h2 class="heading-style-h2 is-orange text-centre"><span class="text-span">Book now</span> your 30-minute free strategic call</h2></div><p class="text-size-medium text-align-center max-width-large"> A personalized exchange to clarify your priorities, align your transformation levers, and lay the foundation for tailor-made support.</p><div class="margin-top margin-medium"><div class="button-group is-center"><a href="/en/contact" class="button ui-button"> Planning a first exchange</a></div></div></div><div class="cta27_background-image-wrapper"><div class="div-block-6"></div><div class="image-overlay-layer"></div><img sizes="(max-width: 1575px) 100vw, 1575px" srcset="/assets/media/68064256127a343d8da686ee_Asset-1-1-p-500.png 500w, /assets/media/68064256127a343d8da686ee_Asset-1-1.avif 1575w" alt="" src="/assets/media/68064256127a343d8da686ee_Asset-1-1.avif" loading="lazy" class="cta27_background-image"/></div></div></section>
+<section class="section_faq2 color-scheme-1"><div class="rl-padding-global-2"><div class="rl-container-small"><div class="rl-padding-section-large-2"><div class="rl_faq1_component"><div class="rl_faq1_heading-wrapper"><h2 class="heading-style-h2 is-blue text-align-left">FAQs</h2><div class="rl_faq1_spacing-block-1"></div><p class="text-size-medium text-align-left"> Find out the answers to the most frequent questions about coaching for leaders.</p></div><div class="rl_faq1_spacing-block-2"></div><div class="rl_faq1_list"><div class="rl_faq1_accordion"><div class="rl_faq1_question"><h3 class="heading-style-h4 is-blue"> What are the benefits?</h3><div class="rl_faq1_icon-wrapper"><div class="rl_faq1_icon embedded-content"><svg width=" 100%" height=" 100%" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M16.5303 20.884C16.2374 21.1769 15.7625 21.1769 15.4696 20.884L7.82315 13.2375C7.53025 12.9446 7.53025 12.4698 7.82315 12.1769L8.1767 11.8233C8.46959 11.5304 8.94447 11.5304 9.23736 11.8233L15.9999 18.5859L22.7625 11.8233C23.0554 11.5304 23.5303 11.5304 23.8231 11.8233L24.1767 12.1769C24.4696 12.4698 24.4696 12.9446 24.1767 13.2375L16.5303 20.884Z" fill="currentColor"/>
+</svg></div></div></div><div class="rl_faq1_answer"><div class="rl_faq1_answer-wrapper"><p class="text-align-left"> Coaching for leaders is a personalized process. It helps to identify objectives and overcome obstacles.  Through regular sessions, leaders improve their skills and effectiveness.</p></div></div></div><div class="rl_faq1_accordion"><div class="rl_faq1_question"><h3 class="heading-style-h4 is-blue">How is a session going?</h3><div class="rl_faq1_icon-wrapper"><div class="rl_faq1_icon embedded-content"><svg width=" 100%" height=" 100%" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M16.5303 20.884C16.2374 21.1769 15.7625 21.1769 15.4696 20.884L7.82315 13.2375C7.53025 12.9446 7.53025 12.4698 7.82315 12.1769L8.1767 11.8233C8.46959 11.5304 8.94447 11.5304 9.23736 11.8233L15.9999 18.5859L22.7625 11.8233C23.0554 11.5304 23.5303 11.5304 23.8231 11.8233L24.1767 12.1769C24.4696 12.4698 24.4696 12.9446 24.1767 13.2375L16.5303 20.884Z" fill="currentColor"/>
+</svg></div></div></div><div class="rl_faq1_answer"><div class="rl_faq1_answer-wrapper"><p class="text-align-left"> Benefits include better decision-making and improved communication.  Leaders also develop leadership skills.  This leads to a more committed and efficient team.</p></div></div></div><div class="rl_faq1_accordion"><div class="rl_faq1_question"><h3 class="heading-style-h4 is-blue"> Who can benefit?</h3><div class="rl_faq1_icon-wrapper"><div class="rl_faq1_icon embedded-content"><svg width=" 100%" height=" 100%" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M16.5303 20.884C16.2374 21.1769 15.7625 21.1769 15.4696 20.884L7.82315 13.2375C7.53025 12.9446 7.53025 12.4698 7.82315 12.1769L8.1767 11.8233C8.46959 11.5304 8.94447 11.5304 9.23736 11.8233L15.9999 18.5859L22.7625 11.8233C23.0554 11.5304 23.5303 11.5304 23.8231 11.8233L24.1767 12.1769C24.4696 12.4698 24.4696 12.9446 24.1767 13.2375L16.5303 20.884Z" fill="currentColor"/>
+</svg></div></div></div><div class="rl_faq1_answer"><div class="rl_faq1_answer-wrapper"><p class="text-align-left"> Any manager or head of company can benefit from coaching.  This applies to those seeking to evolve or overcome challenges.  Entrepreneurs, managers and team leaders also benefit.</p></div></div></div><div class="rl_faq1_accordion"><div class="rl_faq1_question"><h3 class="heading-style-h4 is-blue">How long does it last?</h3><div class="rl_faq1_icon-wrapper"><div class="rl_faq1_icon embedded-content"><svg width=" 100%" height=" 100%" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M16.5303 20.884C16.2374 21.1769 15.7625 21.1769 15.4696 20.884L7.82315 13.2375C7.53025 12.9446 7.53025 12.4698 7.82315 12.1769L8.1767 11.8233C8.46959 11.5304 8.94447 11.5304 9.23736 11.8233L15.9999 18.5859L22.7625 11.8233C23.0554 11.5304 23.5303 11.5304 23.8231 11.8233L24.1767 12.1769C24.4696 12.4698 24.4696 12.9446 24.1767 13.2375L16.5303 20.884Z" fill="currentColor"/>
+</svg></div></div></div><div class="rl_faq1_answer"><div class="rl_faq1_answer-wrapper"><p class="text-align-left">The duration of coaching varies according to the needs. In general, the programmes last for several months.  This enables significant and lasting objectives to be achieved.</p></div></div></div><div class="rl_faq1_accordion"><div class="rl_faq1_question"><h3 class="heading-style-h4 is-blue"> What's the price?</h3><div class="rl_faq1_icon-wrapper"><div class="rl_faq1_icon embedded-content"><svg width=" 100%" height=" 100%" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M16.5303 20.884C16.2374 21.1769 15.7625 21.1769 15.4696 20.884L7.82315 13.2375C7.53025 12.9446 7.53025 12.4698 7.82315 12.1769L8.1767 11.8233C8.46959 11.5304 8.94447 11.5304 9.23736 11.8233L15.9999 18.5859L22.7625 11.8233C23.0554 11.5304 23.5303 11.5304 23.8231 11.8233L24.1767 12.1769C24.4696 12.4698 24.4696 12.9446 24.1767 13.2375L16.5303 20.884Z" fill="currentColor"/>
+</svg></div></div></div><div class="rl_faq1_answer"><div class="rl_faq1_answer-wrapper"><p class="text-align-left">We offer you a first 30-minute discovery session, without commitment.  Thereafter, each accompanying session is billed individually. The overall rate will therefore depend on the rate and frequency you choose.</p></div></div></div></div></div></div></div></div><div class="padding-global hide"><div class="container-large"><div class="padding-section-medium"><div class="faq2_component"><div class="margin-bottom margin-xxlarge"><div class="max-width-large"><div class="margin-bottom margin-small"><h2 class="heading-style-h2 is-blue">FAQs</h2></div><p class="text-size-medium"> Find out the answers to the most frequent questions about coaching for leaders.</p></div></div><div class="faq2_list"><div class="faq2_accordion"><div class="faq2_question"><h3 class="heading-style-h4 is-blue"> What are the benefits?</h3><div class="faq2_icon-wrapper"><div class="icon-embed-small embedded-content"><svg width="100%" height="100%" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M16.5303 20.8839C16.2374 21.1768 15.7626 21.1768 15.4697 20.8839L7.82318 13.2374C7.53029 12.9445 7.53029 12.4697 7.82318 12.1768L8.17674 11.8232C8.46963 11.5303 8.9445 11.5303 9.2374 11.8232L16 18.5858L22.7626 11.8232C23.0555 11.5303 23.5303 11.5303 23.8232 11.8232L24.1768 12.1768C24.4697 12.4697 24.4697 12.9445 24.1768 13.2374L16.5303 20.8839Z" fill="currentColor"/>
+</svg></div></div></div><div class="faq2_answer"><div class="margin-bottom margin-small"><div class="max-width-large"><p class="text-align-left"> Coaching for leaders is a personalized process. It helps to identify objectives and overcome obstacles.  Through regular sessions, leaders improve their skills and effectiveness.</p></div></div></div></div><div class="faq2_accordion"><div class="faq2_question"><div class="heading-style-h4 is-blue">How is a session going?</div><div class="faq2_icon-wrapper"><div class="icon-embed-small embedded-content"><svg width="100%" height="100%" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M16.5303 20.8839C16.2374 21.1768 15.7626 21.1768 15.4697 20.8839L7.82318 13.2374C7.53029 12.9445 7.53029 12.4697 7.82318 12.1768L8.17674 11.8232C8.46963 11.5303 8.9445 11.5303 9.2374 11.8232L16 18.5858L22.7626 11.8232C23.0555 11.5303 23.5303 11.5303 23.8232 11.8232L24.1768 12.1768C24.4697 12.4697 24.4697 12.9445 24.1768 13.2374L16.5303 20.8839Z" fill="currentColor"/>
+</svg></div></div></div><div class="faq2_answer"><div class="margin-bottom margin-small"><div class="max-width-large"><p class="text-align-left"> Benefits include better decision-making and improved communication.  Leaders also develop leadership skills.  This leads to a more committed and efficient team.</p></div></div></div></div><div class="faq2_accordion"><div class="faq2_question"><div class="heading-style-h4 is-blue"> Who can benefit?</div><div class="faq2_icon-wrapper"><div class="icon-embed-small embedded-content"><svg width="100%" height="100%" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M16.5303 20.8839C16.2374 21.1768 15.7626 21.1768 15.4697 20.8839L7.82318 13.2374C7.53029 12.9445 7.53029 12.4697 7.82318 12.1768L8.17674 11.8232C8.46963 11.5303 8.9445 11.5303 9.2374 11.8232L16 18.5858L22.7626 11.8232C23.0555 11.5303 23.5303 11.5303 23.8232 11.8232L24.1768 12.1768C24.4697 12.4697 24.4697 12.9445 24.1768 13.2374L16.5303 20.8839Z" fill="currentColor"/>
+</svg></div></div></div><div class="faq2_answer"><div class="margin-bottom margin-small"><div class="max-width-large"><p class="text-align-left"> Any manager or head of company can benefit from coaching.  This applies to those seeking to evolve or overcome challenges.  Entrepreneurs, managers and team leaders also benefit.</p></div></div></div></div><div class="faq2_accordion"><div class="faq2_question"><div class="heading-style-h4 is-blue">How long does it last?</div><div class="faq2_icon-wrapper"><div class="icon-embed-small embedded-content"><svg width="100%" height="100%" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M16.5303 20.8839C16.2374 21.1768 15.7626 21.1768 15.4697 20.8839L7.82318 13.2374C7.53029 12.9445 7.53029 12.4697 7.82318 12.1768L8.17674 11.8232C8.46963 11.5303 8.9445 11.5303 9.2374 11.8232L16 18.5858L22.7626 11.8232C23.0555 11.5303 23.5303 11.5303 23.8232 11.8232L24.1768 12.1768C24.4697 12.4697 24.4697 12.9445 24.1768 13.2374L16.5303 20.8839Z" fill="currentColor"/>
+</svg></div></div></div><div class="faq2_answer"><div class="margin-bottom margin-small"><div class="max-width-large"><p class="text-align-left">The duration of coaching varies according to the needs. In general, the programmes last for several months.  This enables significant and lasting objectives to be achieved.</p></div></div></div></div><div class="faq2_accordion"><div class="faq2_question"><div class="heading-style-h4 is-blue"> What's the cost?</div><div class="faq2_icon-wrapper"><div class="icon-embed-small embedded-content"><svg width="100%" height="100%" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M16.5303 20.8839C16.2374 21.1768 15.7626 21.1768 15.4697 20.8839L7.82318 13.2374C7.53029 12.9445 7.53029 12.4697 7.82318 12.1768L8.17674 11.8232C8.46963 11.5303 8.9445 11.5303 9.2374 11.8232L16 18.5858L22.7626 11.8232C23.0555 11.5303 23.5303 11.5303 23.8232 11.8232L24.1768 12.1768C24.4697 12.4697 24.4697 12.9445 24.1768 13.2374L16.5303 20.8839Z" fill="currentColor"/>
+</svg></div></div></div><div class="faq2_answer"><div class="margin-bottom margin-small"><div class="max-width-large"><p class="text-align-left"> Choose a coach with experience in your area. Check his references and methods. A good coach must establish a relationship of trust with you.</p></div></div></div></div></div><div class="margin-top margin-xxlarge"><div class="max-width-medium"><div class="margin-bottom margin-xsmall"><h3 class="heading-style-h4 is-orange">Do you have any more questions?</h3></div><p class="text-size-medium">Do not hesitate to contact us for more information.</p><div class="margin-top margin-medium"><div class="button-group"><a href="#" class="button is-secondary ui-button">Contact</a></div></div></div></div></div></div></div></div></section></main>
+<SiteFooter language="en" currentPath="/en/blog" />
+</div>
+
+</SiteLayout>

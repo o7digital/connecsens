@@ -1,6 +1,8 @@
 ---
+import Olivia from "../components/Olivia.astro";
+
 interface Props {
-  language: 'fr-FR' | 'es-ES';
+  language: 'fr-FR' | 'es-ES' | 'en';
   bodyClass?: string;
 }
 
@@ -15,8 +17,10 @@ const { language, bodyClass } = Astro.props;
   </head>
   <body class={bodyClass}>
     <slot />
+    <Olivia {language} />
     <script>
       import '../scripts/site';
+      import '../scripts/site-content';
     </script>
   </body>
 </html>

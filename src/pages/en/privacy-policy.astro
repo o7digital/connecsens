@@ -1,0 +1,85 @@
+---
+import SiteLayout from '@layouts/SiteLayout.astro';
+import GlobalStyles from '@components/GlobalStyles.astro';
+import PageHead from '@components/PageHead.astro';
+import SiteFooter from '@components/SiteFooter.astro';
+import SiteHeader from '@components/SiteHeader.astro';
+---
+
+<SiteLayout language="en">
+<Fragment slot="head">
+<title>Privacy Policy</title>
+<link rel="alternate" hreflang="x-default" href="https://www.connecsens.com/politique-de-confidentialite"/>
+<link rel="alternate" hreflang="fr-FR" href="https://www.connecsens.com/politique-de-confidentialite"/>
+<link rel="alternate" hreflang="es-ES" href="https://www.connecsens.com/es/politique-de-confidentialite"/>
+<meta content="" property="og:description"/>
+<meta content="" name="twitter:description"/>
+<PageHead page="legal" />
+<link rel="canonical" href="https://connecsens.vercel.app/en/privacy-policy"/>
+<link rel="alternate" hreflang="en" href="https://connecsens.vercel.app/en/privacy-policy"/><style is:inline> /* ********** Testimonal cards animation ************/
+        .desc-wrapper {
+            height: 200px;
+            max-height: 200px;
+            overflow: hidden;
+            transition: height 0.4s cubic-bezier(0.4, 0, 0.2, 1), max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .desc-wrapper.expanded {
+            height: auto!important;
+            max-height: 1800px!important;
+            transition: height 0.4s cubic-bezier(0.4, 0, 0.2, 1), max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .more-info {
+            display: none;
+            cursor: pointer;
+        }
+
+        .more-info:hover {
+                color: #E34D27;
+        }
+
+        .more-info.visible {
+            display: block;
+        }
+
+        .more-info.expand::after {
+            content: "Afficher moins";
+        }
+
+        .more-info:not(.expand)::after {
+            content: "Lire plus";
+        }
+
+    </style>
+<!-- ----------------------- Keep this css code to improve the font quality ----------------------- -->
+        <style is:inline>
+          * {
+          -webkit-font-smoothing: antialiased;
+          -moz-osx-font-smoothing: grayscale;
+          -o-font-smoothing: antialiased;
+        }
+        </style>
+<!-- ----------------------- End font quality ----------------------- -->
+
+
+<!-- ----------------------- Start cookieyes banner ----------------------- -->
+
+<!-- ----------------------- End cookieyes banner ----------------------- -->
+
+
+
+
+
+</Fragment>
+
+<div class="page-wrapper">
+<GlobalStyles />
+
+<SiteHeader language="en" currentPath="/en/privacy-policy" frenchPath="/politique-de-confidentialite" spanishPath="/es/politique-de-confidentialite" />
+<main class="main-wrapper"><section class="section_testimonials"><div class="padding-global padding-section-medium"><div class="container-large"><div class="padding-section-large"><div class="content_body-text"><div class="prose-content"><h1 class="heading-style-h1 is-blue margin-bottom">Privacy Policy</h1><p>At CONNECSENS, the protection of your personal data is a priority. The purpose of this privacy policy is to inform you about how we collect, use and protect your personal data when you visit our site and/or interact with our services.</p><p>‍</p><h2 class="heading-style-h4 is-blue"><strong>Data collected</strong></h2><p>We collect the following data:</p><ul role="list" class="list-rich-text"><li>Information provided via our contact form (name, email, message).</li><li>Email address for subscription to the newsletter.</li><li>Navigation data via cookies and analysis tools (Google Analytics).</li></ul><h2 class="heading-style-h4 is-blue"><strong> Use of data</strong></h2><p>Your data is used to:</p><ul role="list" class="list-rich-text"><li>Respond to your requests via the contact form.</li><li> Send you our newsletter and communications related to our activities (if you have consented to it).</li><li>Analyze the audience and improve the user experience of the site.</li></ul><h2 class="heading-style-h4 is-blue"> Legal basis for treatment</h2><p class="text-rich-text"> These treatments are carried out on the basis of your consent or within the framework of our legitimate interest in ensuring the proper functioning and safety of the site.</p><p>‍</p><h3 class="heading-style-h4 is-blue">Data recipients</h3><p>Your data is exclusively intended for CONNECTSENS.<br/> They can be processed by our technical service providers (Vercel hosting, emailing tools) in accordance with the appropriate guarantees.</p><p>‍</p><h3 class="heading-style-h4 is-blue"> Transfer outside the EU</h3><p>Your data can be transferred outside the European Union, especially in the context of hosting at Vercel. We ensure that appropriate measures are in place to ensure an adequate level of protection.</p><p>‍</p><h3 class="heading-style-h4 is-blue"> Shelf life</h3><p class="text-rich-text">Your data is stored:</p><ul role="list" class="list-rich-text"><li> During the time required to process your request for contact forms.</li><li> Until you unsubscribe for the newsletter.</li><li>For up to 13 months for cookies.</li></ul><h3 class="heading-style-h4 is-blue">Your rights</h3><p class="text-rich-text">In accordance with applicable regulations, you have the following rights:</p><ul role="list" class="list-rich-text"><li> Right of access, rectification and deletion.</li><li> Right of opposition and limitation of treatment.</li><li> Right to portability of your data.</li><li> Right to withdraw your consent at any time.</li></ul><p class="text-rich-text">To exercise your rights, you can contact us at: <a href="mailto:a.boukhobza@connecsens.com"><strong>a.boukhobza@connecsens.com</strong></a></p><p>‍</p><h3 class="heading-style-h4 is-blue">Cookies</h3><p class="text-rich-text">The website uses cookies for statistical purposes and improves user experience. You can accept or refuse cookies via the banner provided for this purpose on your first visit.</p><p>‍</p><h2 class="heading-style-h4 is-blue">Contact</h2><p class="text-rich-text">For any questions concerning this policy or the management of your personal data, you can contact us at the following email address: <a href="mailto:a.boukhobza@connecsens.com" rel="noopener noreferer"><strong>a.boukhobza@connecsens.com</strong></a>.</p><p class="text-rich-text">‍</p></div></div></div></div></div></section>
+<section class="section_cta"><div class="padding-section-large relative"><div class="cta27_component"><div class="margin-bottom margin-small"><h2 class="heading-style-h2 is-orange text-centre"><span class="text-span">Book now</span> your 30-minute free strategic call</h2></div><p class="text-size-medium text-align-center max-width-large"> A personalized exchange to clarify your priorities, align your transformation levers, and lay the foundation for tailor-made support.</p><div class="margin-top margin-medium"><div class="button-group is-center"><a href="/en/contact" class="button ui-button"> Planning a first exchange</a></div></div></div><div class="cta27_background-image-wrapper"><div class="div-block-6"></div><div class="image-overlay-layer"></div><img sizes="(max-width: 1575px) 100vw, 1575px" srcset="/assets/media/68064256127a343d8da686ee_Asset-1-1-p-500.png 500w, /assets/media/68064256127a343d8da686ee_Asset-1-1.avif 1575w" alt="" src="/assets/media/68064256127a343d8da686ee_Asset-1-1.avif" loading="lazy" class="cta27_background-image"/></div></div></section></main>
+<SiteFooter language="en" currentPath="/en/privacy-policy" />
+</div>
+
+</SiteLayout>

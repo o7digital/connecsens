@@ -169,7 +169,9 @@ document.addEventListener('submit', event => {
     form.parentElement?.querySelector<HTMLElement>('[data-newsletter-status]');
 
   if (status) {
-    status.textContent = document.documentElement.lang === 'es-ES'
+    status.textContent = document.documentElement.lang === 'en'
+      ? 'Send the prepared draft from your email application.'
+      : document.documentElement.lang === 'es-ES'
       ? 'Envía el mensaje preparado desde tu aplicación de correo.'
       : 'Envoyez le message préparé depuis votre application de messagerie.';
     status.hidden = false;
@@ -177,3 +179,51 @@ document.addEventListener('submit', event => {
 
   window.location.href = `${form.action}?subject=${subject}&body=${encodeURIComponent(body)}`;
 });
+
+const contactMessages = {
+  fr: {
+    sent: 'Merci. Votre message a été envoyé.',
+    error: 'Votre message n’a pas pu être envoyé. Réessayez dans un instant.',
+  },
+  es: {
+    sent: 'Gracias. Tu mensaje se ha enviado.',
+    error: 'No se pudo enviar tu mensaje. Vuelve a intentarlo en un momento.',
+  },
+  en: {
+    sent: 'Thank you. Your message has been sent.',
+    error: 'Your message could not be sent. Please try again in a moment.',
+  },
+};
+
+for (const form of document.querySelectorAll<HTMLFormElement>('form[data-contact-form]')) {
+  const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+  const status = form.querySelector<HTMLElement>('[data-contact-status]');
+  if (!button || !status) continue;
+  const locale = document.documentElement.lang;
+  const messages = locale.startsWith('en') ? contactMessages.en
+    : locale.startsWith('es') ? contactMessages.es : contactMessages.fr;
+
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (button.disabled) return;
+    button.disabled = true;
+    form.setAttribute('aria-busy', 'true');
+    status.hidden = true;
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: new FormData(form),
+      });
+      if (!response.ok) throw new Error('Contact submission failed');
+      form.reset();
+      status.textContent = messages.sent;
+    } catch {
+      status.textContent = messages.error;
+    } finally {
+      form.removeAttribute('aria-busy');
+      button.disabled = false;
+      status.hidden = false;
+    }
+  });
+}

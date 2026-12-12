@@ -1,0 +1,130 @@
+---
+import SiteLayout from '@layouts/SiteLayout.astro';
+import GlobalStyles from '@components/GlobalStyles.astro';
+import PageHead from '@components/PageHead.astro';
+import SiteFooter from '@components/SiteFooter.astro';
+import SiteHeader from '@components/SiteHeader.astro';
+---
+
+<SiteLayout language="en">
+<Fragment slot="head">
+<title>Contact Connec’Sens – Coaching &amp; Advice for Leaders</title>
+<link rel="alternate" hreflang="x-default" href="https://www.connecsens.com/conctact"/>
+<link rel="alternate" hreflang="fr-FR" href="https://www.connecsens.com/conctact"/>
+<link rel="alternate" hreflang="es-ES" href="https://www.connecsens.com/conctact"/>
+<meta content="Contact Connec’Sens to discuss executive coaching, strategic advice or support for your team." name="description"/>
+<meta content="Contact Connec’Sens – Coaching &amp; Advice for Leaders" property="og:title"/>
+<meta content="Contact Connec’Sens to discuss executive coaching, strategic advice or support for your team." property="og:description"/>
+<meta content="https://connecsens.vercel.app/assets/media/685e9ecafb909c6bf90986fc_contactez-connecsens.avif" property="og:image"/>
+<meta content="Contact Connec’Sens – Coaching &amp; Advice for Leaders" name="twitter:title"/>
+<meta content="Contact Connec’Sens to discuss executive coaching, strategic advice or support for your team." name="twitter:description"/>
+<meta content="https://connecsens.vercel.app/assets/media/685e9ecafb909c6bf90986fc_contactez-connecsens.avif" name="twitter:image"/>
+<meta property="og:type" content="website"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<PageHead page="contact" />
+<link rel="canonical" href="https://connecsens.vercel.app/en/contact"/>
+<link rel="alternate" hreflang="en" href="https://connecsens.vercel.app/en/contact"/>
+<script is:inline type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ContactPage",
+  "name": "Contact us",
+  "url": "https://connecsens.vercel.app/en/contact",
+  "inLanguage": "en",
+  "about": {
+    "@type": "Organization",
+    "name": "Connec'Sens",
+    "url": "https://www.connecsens.com",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://connecsens.vercel.app/assets/media/68500f54c63fb2dafb036e77_HORIZONTAL-CONNECSENS.png",
+      "caption": "CONNEC'SENS"
+    },
+    "email": "a.boukhobza@connecsens.com",
+    "telephone": "+33630960471",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "11 Allée des Hêtres",
+      "addressLocality": "Jouy-en-Josas",
+      "postalCode": "78350",
+      "addressCountry": "FR"
+    },
+    "sameAs": [
+      "https://www.linkedin.com/company/connec-sens/",
+      "https://www.youtube.com/ConnecSens"
+    ],
+    "parentOrganization": {
+      "@type": "Organization",
+      "name": "Taram Group",
+      "url": "https://www.taramgroup.com/"
+    }
+  }
+}
+</script><style is:inline> /* ********** Testimonal cards animation ************/
+        .desc-wrapper {
+            height: 200px;
+            max-height: 200px;
+            overflow: hidden;
+            transition: height 0.4s cubic-bezier(0.4, 0, 0.2, 1), max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .desc-wrapper.expanded {
+            height: auto!important;
+            max-height: 1800px!important;
+            transition: height 0.4s cubic-bezier(0.4, 0, 0.2, 1), max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .more-info {
+            display: none;
+            cursor: pointer;
+        }
+
+        .more-info:hover {
+                color: #E34D27;
+        }
+
+        .more-info.visible {
+            display: block;
+        }
+
+        .more-info.expand::after {
+            content: "Afficher moins";
+        }
+
+        .more-info:not(.expand)::after {
+            content: "Lire plus";
+        }
+
+    </style>
+<!-- ----------------------- Keep this css code to improve the font quality ----------------------- -->
+        <style is:inline>
+          * {
+          -webkit-font-smoothing: antialiased;
+          -moz-osx-font-smoothing: grayscale;
+          -o-font-smoothing: antialiased;
+        }
+        </style>
+<!-- ----------------------- End font quality ----------------------- -->
+
+
+<!-- ----------------------- Start cookieyes banner ----------------------- -->
+
+<!-- ----------------------- End cookieyes banner ----------------------- -->
+
+
+
+
+
+</Fragment>
+
+<div class="page-wrapper">
+<GlobalStyles />
+
+<SiteHeader language="en" currentPath="/en/contact" frenchPath="/conctact" spanishPath="/es/conctact" />
+<main class="main-wrapper"><div class="nav-spacer visible-on-desktop"></div><div class="form-section-04"><div class="big-image-form_header"><div class="contact-us-2" data-loop="1" data-direction="1" data-autoplay="1" data-is-ix2-target="0" data-renderer="svg" data-default-duration="0" data-loading="eager"></div></div><div class="form-section-inner"><h1 class="contact-h1 is-blue">Contact us</h1><p class="paragraph-2"> Complete this form to contact our team of experts.</p><div class="hide"><div class="contact-method-wrap in-form-04 xavier"><a href="mailto:a.boukhobza@connecsens.com?subject=Nouveau%20message" class="contact-method inline-block"><div class="contact-icon-2"><svg width="100%" height="100%" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" class="svg"><path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4Zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1H2Zm13 2.383-4.708 2.825L15 11.105V5.383Zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0.966-.741ZM1 11.105l4.708-2.897L1 5.383v5.722Z" fill="currentColor"></path></svg></div><p class="contact-text-2">a.boukhobza@connecsens.com</p></a><a href="tel:+33630960471" class="contact-method inline-block"><div class="contact-icon-2"><svg width="100%" height="100%" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" class="svg-3"><path d="M11 1a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h6zM5 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2H5z" fill="currentColor"></path><path d="M8 14a1 1 0 1 0 0-2 1 1 0 0 0 0 2z" fill="currentColor"></path></svg></div><p class="contact-text-2">+33630960471</p></a></div></div><div class="contact-method-wrap in-form-04 hide"><div class="contact-method no-link"><div class="contact-icon-2"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" app="ikonik" class="ikonik-5k9yz"><path fill-rule="evenodd" d="M3 2.25a.75.75 0 000 1.5v16.5h-.75a.75.75 0 000 1.5H15v-18a.75.75 0 000-1.5H3zM6.75 19.5v-2.25a.75.75 0 01.75-.75h3a.75.75 0 01.75.75v2.25a.75.75 0 01-.75.75h-3a.75.75 0 01-.75-.75zM6 6.75A.75.75 0 016.75 6h.75a.75.75 0 010 1.5h-.75A.75.75 0 016 6.75zM6.75 9a.75.75 0 000 1.5h.75a.75.75 0 000-1.5h-.75zM6 12.75a.75.75 0 01.75-.75h.75a.75.75 0 010 1.5h-.75a.75.75 0 01-.75-.75zM10.5 6a.75.75 0 000 1.5h.75a.75.75 0 000-1.5h-.75zm-.75 3.75A.75.75 0 0110.5 9h.75a.75.75 0 010 1.5h-.75a.75.75 0 01-.75-.75zM10.5 12a.75.75 0 000 1.5h.75a.75.75 0 000-1.5h-.75zM16.5 6.75v15h5.25a.75.75 0 000-1.5H21v-12a.75.75 0 000-1.5h-4.5zm1.5 4.5a.75.75 0 01.75-.75h.008a.75.75 0 01.75.75v.008a.75.75 0 01-.75.75h-.008a.75.75 0 01-.75-.75v-.008zm.75 2.25a.75.75 0 00-.75.75v.008c0.414.336.75.75.75h.008a.75.75 0 00.75-.75v-.008a.75.75 0 00-.75-.75h-.008zM18 17.25a.75.75 0 01.75-.75h.008a.75.75 0 01.75.75v.008a.75.75 0 01-.75.75h-.008a.75.75 0 01-.75-.75v-.008z" clip-rule="evenodd" app="ikonik"></path></svg></div><p class="contact-text-2">11 Allée des Beêtres, 78350 Jouy-en-Josas, France.</p></div></div><div class="form-block-04 form-shell"><form id="contact-form" action="https://formspree.io/f/maejelvb" method="post" data-contact-form><div class="_2-questions-wrap"><input class="text-field-inform form-input" maxlength="256" name="Prénom" placeholder="First name" type="text" id="First-Name-2"/><div class="form-spacer"></div><input class="text-field-inform form-input" maxlength="256" name="Nom" placeholder="Last name" type="text" id="Last-Name-2"/></div><div class="form-spacer"></div><div class="_2-questions-wrap"><input class="text-field-inform form-input" maxlength="256" name="email" placeholder="Email" type="email" id="Email-2" required=""/><div class="form-spacer"></div><div class="text-field-inform"><div class="input-wrap"><input data-phone-countries="ca,gb,us" class="input form-input" maxlength="16" name="phone" placeholder="" type="tel" id="Phone" required=""/></div></div></div><div class="form-spacer"></div><select id="field-2" name="reason" required="" class="text-field-inform form-select"><option value=""> Reason for application</option><option value="Premier Appel Gratuit">First Free Call</option><option value="Another option"> Appointment of Council</option><option value="Travailler avec Connec&#x27;Sens"> Working with Connec'Sens</option><option value="Autre"> Other</option></select><div class="form-spacer"></div><textarea id="Message-2" name="message" maxlength="5000" placeholder="Message" class="text-field-inform bigger form-input" required></textarea><div class="form-spacer"></div><button type="submit" class="button-7 in-form ui-button"> Submit</button><input type="hidden" name="language" value="en" /><p data-contact-status role="status" hidden></p></form><div class="success-message form-success"><div class="success-text"> Thank you! We will return to you within 48 hours.</div></div><div class="error-message form-error"><div class="error-text">Oops! An error occurred when sending the form.</div></div></div></div></div></main>
+<SiteFooter language="en" currentPath="/en/contact" />
+</div>
+<link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/css/intlTelInput.min.css">
+<script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/intlTelInput.min.js"></script>
+<script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/utils.js"></script>
+</SiteLayout>
