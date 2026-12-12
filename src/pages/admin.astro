@@ -28,7 +28,7 @@ const navigation = [
         <div class="sign-in-body">
           <p class="eyebrow">Connec’Sens Studio</p>
           <h1 id="login-title">Connexion au Studio</h1>
-          <form id="login-form">
+          <form id="login-form" method="post" action="/api/studio?action=login">
             <label for="login-email">Adresse e-mail</label>
             <input id="login-email" name="email" type="email" autocomplete="username" spellcheck="false" required />
             <label for="login-password">Mot de passe</label>
@@ -87,7 +87,7 @@ const navigation = [
               </div>
               <div class="card editor-card">
                 <p id="page-message" class="feedback" role="status">Sélectionne une page.</p>
-                <form id="page-editor" hidden>
+                <form id="page-editor" method="post" hidden>
                   <div class="section-top"><div><span id="route-label" class="subtle"></span><h2>Contenu de la page</h2></div><a id="view-page" class="button quiet" target="_blank" rel="noopener">Voir sur le site ↗</a></div>
                   <label for="page-title">Titre</label><input id="page-title" name="headline" maxlength="400" required />
                   {['intro', 'article'].map(field => (
@@ -126,7 +126,7 @@ const navigation = [
               <p class="feedback" id="map-message" role="status"></p>
               <div id="map-workspace" hidden>
                 <div class="map-grid"><div id="map-nodes" class="map-nodes" aria-label="Thèmes de la carte"></div>
-                  <form id="map-editor" class="map-editor">
+                  <form id="map-editor" class="map-editor" method="post">
                     <label>Titre de la carte<input name="mapTitle" maxlength="150" required /></label>
                     <label>Thème<input name="title" maxlength="150" required /></label>
                     <label>Notes<textarea name="notes" maxlength="12000" rows="6"></textarea></label>
@@ -142,7 +142,7 @@ const navigation = [
             <p class="feedback" id="buffer-message" role="status"></p>
             <div class="overview-grid buffer-grid">
               <div class="card"><h2>Connexion</h2><p id="buffer-connection" class="subtle"></p>
-                <form id="buffer-connect">
+                <form id="buffer-connect" method="post">
                   <label>Clé API Buffer<input name="apiKey" type="password" autocomplete="off" maxlength="500" required /></label>
                   <label>Identifiant d’organisation <small>si nécessaire</small><input name="organizationId" maxlength="180" /></label>
                   <button class="button primary" type="submit">Connecter Buffer</button>
@@ -150,7 +150,7 @@ const navigation = [
                 <fieldset id="buffer-channels" hidden><legend>Canaux de destination</legend><div id="channels-list"></div></fieldset>
               </div>
               <div class="card"><div class="section-top"><h2>Brouillon social</h2><button class="button quiet" id="buffer-new" type="button">Nouveau</button></div>
-                <form id="buffer-draft">
+                <form id="buffer-draft" method="post">
                   <label>Titre<input name="title" maxlength="180" required /></label>
                   <label>Texte<textarea name="text" maxlength="5000" rows="6" required></textarea></label>
                   <label>Image HTTPS <small>facultative</small><input name="mediaUrl" type="url" maxlength="2000" /></label>
@@ -164,7 +164,7 @@ const navigation = [
       </div>
     </div>
     <dialog id="crm-dialog" class="record-dialog">
-      <form id="crm-form">
+      <form id="crm-form" method="post">
         <div class="section-top"><h2 id="crm-dialog-title">Fiche</h2><button id="crm-close" class="button quiet" type="button" aria-label="Fermer">×</button></div>
         <div id="crm-fields"></div>
         <p class="feedback error" id="crm-save-error" role="alert" hidden></p>
