@@ -8,6 +8,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "build:vercel": "vercel build --prod --non-interactive && node scripts/package-vercel-pages.mjs",
     "check": "astro check"
   },
   "dependencies": {

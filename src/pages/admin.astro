@@ -3,12 +3,20 @@ import '../styles/studio.css';
 
 const logo = '/assets/media/68064326b61c75c3d416e96b_Connec-Sens-logo-horizontal.avif';
 const image = '/assets/media/681896a1144621e095dad247_c37c7e83fbe657c4bafcae4f4de5785c_vision-min.avif';
+const crmOrigin = 'https://crm.o7digitalgroup.com';
+const crmViews = [
+  { id: 'crm', label: 'PulseCRM', path: '/', detail: 'Tableau de bord et pipeline du CRM O7.' },
+  { id: 'carte', label: 'Carte mentale', path: '/admin/mindmap', detail: 'La carte mentale et les brouillons éditoriaux de PulseCRM.' },
+  { id: 'buffer', label: 'Marketing et Buffer', path: '/admin/mail', detail: 'Campagnes, calendrier et connexions dans PulseCRM.' },
+  { id: 'souscriptions', label: 'Souscriptions O7', path: '/admin/subscriptions', detail: 'Retrouve Connec’Sens dans la liste et sélectionne Entrer dans le compte.' },
+];
 const navigation = [
   { id: 'accueil', icon: '◈', label: 'Vue d’ensemble' },
   { id: 'site', icon: '▤', label: 'Éditeur du site' },
   { id: 'crm', icon: '◉', label: 'CRM O7' },
   { id: 'carte', icon: '⌘', label: 'Carte mentale' },
-  { id: 'buffer', icon: '▱', label: 'Buffer' },
+  { id: 'buffer', icon: '▱', label: 'Marketing · Buffer' },
+  { id: 'souscriptions', icon: '◇', label: 'Souscriptions O7' },
 ];
 ---
 <!doctype html>
@@ -75,102 +83,85 @@ const navigation = [
           </section>
 
           <section data-panel="site" hidden>
-            <header class="page-head"><div><h1>Éditeur du site</h1><p>Choisis une page, modifie son contenu et ouvre son aperçu.</p></div></header>
-            <div class="content-layout">
-              <div class="card pages-card">
-                <label for="page-language">Langue</label>
-                <select id="page-language"><option value="fr-FR">Français</option><option value="es-ES">Español</option><option value="en">English</option><option value="">Toutes les langues</option></select>
-                <label for="page-search">Rechercher une page</label>
-                <input id="page-search" type="search" placeholder="Titre ou adresse" />
-                <p id="page-count" class="subtle" role="status"></p>
-                <div class="page-list" id="page-list"></div>
-              </div>
-              <div class="card editor-card">
-                <p id="page-message" class="feedback" role="status">Sélectionne une page.</p>
-                <form id="page-editor" method="post" hidden>
-                  <div class="section-top"><div><span id="route-label" class="subtle"></span><h2>Contenu de la page</h2></div><a id="view-page" class="button quiet" target="_blank" rel="noopener">Voir sur le site ↗</a></div>
-                  <label for="page-title">Titre</label><input id="page-title" name="headline" maxlength="400" required />
-                  {['intro', 'article'].map(field => (
-                    <div class="rich-field" data-rich-field={field} hidden={field === 'article'}>
-                      <label id={`${field}-label`}>{field === 'intro' ? 'Introduction' : 'Corps de l’article'}</label>
-                      <div class="toolbar" aria-label="Mise en forme" role="group">
-                        <button type="button" data-command="bold" aria-label="Gras"><b>B</b></button>
-                        <button type="button" data-command="italic" aria-label="Italique"><i>I</i></button>
-                        <button type="button" data-command="insertUnorderedList" aria-label="Liste à puces">• Liste</button>
-                        <button type="button" data-command="formatBlock" data-value="h2">Titre</button>
-                        <button type="button" data-command="formatBlock" data-value="p">Paragraphe</button>
-                      </div>
-                      <div id={`copy-${field}`} class:list={['rich-copy', { 'article-copy': field === 'article' }]} contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby={`${field}-label`}></div>
-                    </div>
-                  ))}
-                  <div class="form-actions"><label>Statut<select name="status"><option value="published">Publié</option><option value="draft">Brouillon</option><option value="archived">Archivé</option></select></label><button class="button quiet" id="preview-toggle" type="button" aria-expanded="false">Aperçu</button><button class="button primary" type="submit">Enregistrer</button></div>
-                </form>
-                <iframe id="page-preview" class="preview" title="Aperçu du site Connec’Sens" hidden></iframe>
-              </div>
+            <header class="page-head"><div><h1>Éditeur visuel</h1><p>Clique sur les textes et les médias directement dans la page.</p></div></header>
+            <div class="visual-legend" aria-label="Repères de l’éditeur">
+              <button class="edit-chip" data-editing-kind="text" data-inspector="text" type="button">✎ Édition du texte</button>
+              <button class="edit-chip" data-editing-kind="seo" data-inspector="seo" type="button">! SEO</button>
+              <button class="edit-chip" data-editing-kind="media" data-inspector="media" type="button">↑ Photos et vidéos</button>
             </div>
-          </section>
-
-          <section data-panel="crm" hidden>
-            <header class="page-head"><div><h1>CRM O7</h1><p>Retrouve le pipeline commercial et les données de ton espace Connec’Sens.</p></div></header>
-            <div class="card">
-              <div class="section-top"><div class="button-group" aria-label="Données CRM"><button class="button quiet" data-resource="clients" type="button" aria-pressed="true">Contacts</button><button class="button quiet" data-resource="deals" type="button" aria-pressed="false">Opportunités</button><button class="button quiet" data-resource="tasks" type="button" aria-pressed="false">Tâches</button></div><button class="button primary" id="crm-add" type="button" disabled>Ajouter</button></div>
-              <p class="feedback" id="crm-message" role="status"></p>
-              <div class="table-wrap" id="crm-records"></div>
+            <div class="visual-choices card">
+              <label>Langue<select id="page-language"><option value="fr-FR">Français</option><option value="es-ES">Español</option><option value="en">English</option><option value="">Toutes les langues</option></select></label>
+              <label>Rechercher une page<input id="page-search" type="search" placeholder="Titre ou adresse" /></label>
+              <label>Page<select id="page-list"></select></label>
+              <a id="view-page" class="button quiet" target="_blank" rel="noopener">Voir le site ↗</a>
             </div>
-          </section>
-
-          <section data-panel="carte" hidden>
-            <header class="page-head"><div><h1>Carte mentale</h1><p>Prépare tes sujets et tes idées de contenu pour les réseaux sociaux.</p></div></header>
-            <div class="card">
-              <div class="section-top"><label>Carte<select id="map-select"></select></label><button id="map-new" class="button quiet" type="button">Nouvelle carte</button></div>
-              <p class="feedback" id="map-message" role="status"></p>
-              <div id="map-workspace" hidden>
-                <div class="map-grid"><div id="map-nodes" class="map-nodes" aria-label="Thèmes de la carte"></div>
-                  <form id="map-editor" class="map-editor" method="post">
-                    <label>Titre de la carte<input name="mapTitle" maxlength="150" required /></label>
-                    <label>Thème<input name="title" maxlength="150" required /></label>
-                    <label>Notes<textarea name="notes" maxlength="12000" rows="6"></textarea></label>
-                    <div class="form-actions"><button type="button" class="button quiet" id="map-add">Ajouter une branche</button><button type="submit" class="button primary">Enregistrer</button></div>
-                  </form>
+            <div class="visual-editor card" id="visual-editor" hidden>
+              <div class="visual-toolbar">
+                <div class="button-group" aria-label="Mode de l’éditeur">
+                  <button class="button quiet" type="button" data-visual-mode="edit" aria-pressed="true">Éditer la page</button>
+                  <button class="button quiet" type="button" data-visual-mode="preview" aria-pressed="false">Aperçu</button>
                 </div>
+                <div class="button-group" aria-label="Taille de l’écran">
+                  <button class="button quiet" type="button" data-device="1440" aria-pressed="true">Ordinateur</button>
+                  <button class="button quiet" type="button" data-device="820" aria-pressed="false">Tablette</button>
+                  <button class="button quiet" type="button" data-device="390" aria-pressed="false">Mobile</button>
+                </div>
+                <label>Statut<select id="page-status"><option value="published">Publié</option><option value="draft">Brouillon</option><option value="archived">Archivé</option></select></label>
+                <button id="page-save" class="button primary" type="button" disabled>Enregistrer</button>
+              </div>
+              <p id="edit-feedback" class="feedback" role="status">Clique sur un texte ou un média dans la page.</p>
+              <div class="visual-workbench">
+                <div class="visual-canvas">
+                  <div class="visual-browser"><span aria-hidden="true">● ● ●</span><span id="route-label"></span><span id="visual-size">1440 px</span></div>
+                  <div class="visual-viewport" id="visual-viewport"><div id="visual-frame-wrap"><iframe id="page-preview" title="Page Connec’Sens à éditer"></iframe></div></div>
+                </div>
+                <aside id="visual-inspector" class="visual-inspector" aria-label="Modifier le contenu sélectionné">
+                  <div id="inspector-text" data-editing-kind="text">
+                    <h2>Édition du texte</h2>
+                    <p id="text-hint">Clique sur une zone verte pour modifier le texte directement sur la page.</p>
+                    <div id="text-format" class="toolbar" aria-label="Mise en forme" role="group" hidden>
+                      <button type="button" data-command="bold" aria-label="Gras"><b>B</b></button>
+                      <button type="button" data-command="italic" aria-label="Italique"><i>I</i></button>
+                      <button type="button" data-command="insertUnorderedList">• Liste</button>
+                    </div>
+                    <div id="visual-text-copy" class="rich-copy" contenteditable="true" role="textbox" aria-label="Texte sélectionné" aria-multiline="true" hidden></div>
+                  </div>
+                  <div id="inspector-seo" data-editing-kind="seo" hidden>
+                    <h2>SEO de la page</h2>
+                    <label>Titre SEO<input id="seo-title" maxlength="120" /></label>
+                    <label>Méta-description<textarea id="seo-description" rows="4" maxlength="320"></textarea></label>
+                    <label class="seo-lock"><input id="seo-locked" type="checkbox" /> Protéger les textes et médias</label>
+                    <p>La protection bloque les modifications visuelles de cette page.</p>
+                  </div>
+                  <div id="inspector-media" data-editing-kind="media" hidden>
+                    <h2>Photos et vidéos</h2>
+                    <p id="media-hint">Clique sur un média bleu pour le remplacer.</p>
+                    <button id="media-add" class="button media-button" type="button">Ajouter une vidéo</button>
+                    <label>Média<select id="media-select"></select></label>
+                    <label id="media-file-label">Importer un fichier<input type="file" id="media-file" accept="image/jpeg,image/png,image/webp,image/avif,video/mp4,video/webm" /><small>Photo ou vidéo de 3 Mo maximum.</small></label>
+                    <label>URL du média<input type="url" id="media-url" placeholder="https://…" /></label>
+                    <label>Texte alternatif de la photo<input id="media-alt" maxlength="220" /></label>
+                    <button id="media-apply" class="button media-button" type="button">Appliquer sur la page</button>
+                    <p id="media-feedback" class="feedback" role="status"></p>
+                  </div>
+                </aside>
               </div>
             </div>
+            <p id="page-message" class="feedback" role="status"></p>
           </section>
 
-          <section data-panel="buffer" hidden>
-            <header class="page-head"><div><h1>Buffer</h1><p>Connecte les canaux de Connec’Sens et prépare tes publications.</p></div></header>
-            <p class="feedback" id="buffer-message" role="status"></p>
-            <div class="overview-grid buffer-grid">
-              <div class="card"><h2>Connexion</h2><p id="buffer-connection" class="subtle"></p>
-                <form id="buffer-connect" method="post">
-                  <label>Clé API Buffer<input name="apiKey" type="password" autocomplete="off" maxlength="500" required /></label>
-                  <label>Identifiant d’organisation <small>si nécessaire</small><input name="organizationId" maxlength="180" /></label>
-                  <button class="button primary" type="submit">Connecter Buffer</button>
-                </form>
-                <fieldset id="buffer-channels" hidden><legend>Canaux de destination</legend><div id="channels-list"></div></fieldset>
-              </div>
-              <div class="card"><div class="section-top"><h2>Brouillon social</h2><button class="button quiet" id="buffer-new" type="button">Nouveau</button></div>
-                <form id="buffer-draft" method="post">
-                  <label>Titre<input name="title" maxlength="180" required /></label>
-                  <label>Texte<textarea name="text" maxlength="5000" rows="6" required></textarea></label>
-                  <label>Image HTTPS <small>facultative</small><input name="mediaUrl" type="url" maxlength="2000" /></label>
-                  <div class="form-actions"><button class="button primary" type="submit">Enregistrer le brouillon</button><button class="button quiet" id="buffer-send" type="button" disabled>Transférer en brouillon à Buffer</button></div>
-                </form>
-              </div>
-              <div class="card buffer-list"><h2>Brouillons du CRM</h2><div id="buffer-drafts" class="page-list"></div></div>
-            </div>
-          </section>
+          {crmViews.map(view => (
+            <section data-panel={view.id} hidden>
+              <header class="page-head crm-head">
+                <div><h1>{view.label}</h1><p>{view.detail}</p></div>
+                <a class="button quiet" href={`${crmOrigin}${view.path}`} target="_blank" rel="noopener noreferrer">Ouvrir PulseCRM ↗</a>
+              </header>
+              <iframe class="crm-frame" data-crm-src={`${crmOrigin}${view.path}`} title={view.label} referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            </section>
+          ))}
         </main>
       </div>
     </div>
-    <dialog id="crm-dialog" class="record-dialog">
-      <form id="crm-form" method="post">
-        <div class="section-top"><h2 id="crm-dialog-title">Fiche</h2><button id="crm-close" class="button quiet" type="button" aria-label="Fermer">×</button></div>
-        <div id="crm-fields"></div>
-        <p class="feedback error" id="crm-save-error" role="alert" hidden></p>
-        <button class="button primary" type="submit">Enregistrer</button>
-      </form>
-    </dialog>
     <script>import '../scripts/studio';</script>
   </body>
 </html>

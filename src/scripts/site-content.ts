@@ -1,4 +1,5 @@
 import { richText } from '../lib/rich-text';
+import { renderVisualContent } from '../lib/visual-content';
 
 const heading = document.querySelector<HTMLElement>('main h1');
 const article = document.querySelector<HTMLElement>('main .blog-post_content .article_content');
@@ -12,7 +13,7 @@ const route = location.pathname.replace(/\/$/, '') || '/';
 const pageNumber = new URLSearchParams(location.search).get('721c3133_page');
 const path = /^(?:\/es|\/en)?\/blog$/.test(route) && pageNumber && /^\d{1,2}$/.test(pageNumber) && Number(pageNumber) > 1
   ? `${route}/page/${pageNumber}` : route;
-if (heading) {
+if (heading && new URLSearchParams(location.search).get('studioPreview') !== '1') {
   fetch(`/api/site-content?path=${encodeURIComponent(path)}`, { cache: 'no-store' })
     .then(async response => {
       if (response.status !== 200) return;
@@ -43,6 +44,7 @@ if (heading) {
       applyCopy('headline', data.headline);
       applyCopy('intro', data.intro);
       applyCopy('article', data.article);
+      renderVisualContent(document, data.visual);
       if (window.parent === window) return;
       const { apply, setAttr } = await import('@directus/visual-editing');
       for (const [field, element] of [['headline', heading], ['intro', paragraph], ['article', article]] as const) {

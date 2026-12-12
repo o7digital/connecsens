@@ -98,3 +98,15 @@ form[data-contact-form] :is(.form-input, .form-select) {
   font-size: .625rem;
   font-weight: 700;
 }
+.studio-added-video {
+  max-width: 960px;
+  margin: 2rem auto;
+  padding-inline: 1rem;
+}
+
+.studio-added-video video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #152e4a;
+}

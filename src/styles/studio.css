@@ -133,3 +133,53 @@ th { color: var(--muted); font-size: 12px; }
   .page-head { min-height: 125px; }
   .section-top { align-items: flex-start; }
 }
+
+/* The color controls and highlights follow the visual workflow used in Nathalie Studio. */
+[data-editing-kind='text'] { --edit-ink: #21623b; --edit-border: #93bda0; --edit-fill: #f1faf3; --edit-accent: #32834c; }
+[data-editing-kind='seo'] { --edit-ink: #9b252d; --edit-border: #df9aa0; --edit-fill: #fff3f3; --edit-accent: #c23b45; }
+[data-editing-kind='media'] { --edit-ink: #174e9a; --edit-border: #8ab4e5; --edit-fill: #f0f6ff; --edit-accent: #286bc1; }
+.visual-legend { display: flex; gap: 9px; flex-wrap: wrap; margin: 0 0 13px; }
+.edit-chip { display: inline-flex; align-items: center; min-height: 35px; padding: 5px 12px; border-radius: 6px; border: 1px solid var(--edit-border); background: var(--edit-fill); color: var(--edit-ink); font-size: 12px; font-weight: 750; }
+.visual-choices { display: grid; grid-template-columns: minmax(108px,.55fr) minmax(135px,.7fr) minmax(190px,1.5fr) auto; gap: 12px; align-items: end; margin-bottom: 13px; }
+.visual-choices input, .visual-choices select, .visual-toolbar select { margin-bottom: 0; }
+.visual-choices label { min-width: 0; }
+.visual-editor { padding: 0; overflow: hidden; }
+.visual-toolbar { display: flex; flex-wrap: wrap; align-items: end; gap: 9px; padding: 12px; background: #fbfcfe; }
+.visual-toolbar .button { min-height: 35px; font-size: 11px; padding: 6px 10px; }
+.visual-toolbar .button-group { gap: 4px; }
+.visual-toolbar label { margin-left: auto; font-size: 10px; line-height: 1.4; }
+.visual-toolbar select { min-height: 35px; padding: 4px 8px; margin-top: 1px; }
+.visual-editor > .feedback { margin: 0; min-height: 32px; padding: 7px 12px; border-block: 1px solid #d4ddec; background: #f2f6fd; color: #40567b; font-size: 12px; }
+.visual-editor > .feedback.error { color: #9b252d; }
+.visual-workbench { display: grid; grid-template-columns: minmax(0, 1fr) minmax(205px, .38fr); }
+.show-preview .visual-workbench { grid-template-columns: minmax(0, 1fr); }
+.show-preview .visual-inspector { display: none; }
+.visual-canvas { min-width: 0; background: #263648; }
+.visual-browser { display: flex; justify-content: space-between; gap: 8px; padding: 9px 12px; background: #1b2939; color: #d9e4f4; font-size: 10px; line-height: 1.5; }
+.visual-browser #route-label { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.visual-browser > :last-child { flex: none; }
+.visual-viewport { display: flex; justify-content: center; min-height: 420px; padding: 10px; overflow: auto; }
+#visual-frame-wrap { flex: none; overflow: hidden; background: white; }
+#page-preview { display: block; border: 0; transform-origin: top left; }
+.visual-inspector { min-width: 0; background: #fff; border-left: 1px solid #d4ddec; }
+.visual-inspector > div { padding: 16px 13px; border-top: 4px solid var(--edit-accent); background: var(--edit-fill); }
+.visual-inspector h2 { color: var(--edit-ink); margin-bottom: 9px; }
+.visual-inspector p { margin-bottom: 10px; font-size: 12px; }
+.visual-inspector input:not([type='checkbox']), .visual-inspector select, .visual-inspector textarea, .visual-inspector .rich-copy { border-color: var(--edit-border); color: var(--edit-ink); }
+.visual-inspector input[type='file'] { padding: 6px; font-size: 11px; }
+.visual-inspector .seo-lock { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.seo-lock input { accent-color: #c23b45; }
+.media-button { border-color: #8ab4e5; color: #174e9a; }
+.crm-head { justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.crm-head .button { border-color: #d6bb9063; color: #fff6e8; background: #ffffff0c; }
+.crm-head .button:hover { background: #ffffff21; }
+.crm-frame { width: 100%; min-height: 77vh; background: #111713; border: 1px solid var(--line); border-radius: 12px; }
+@media(max-width: 1000px) {
+  .visual-choices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .visual-workbench { grid-template-columns: minmax(0, 1fr); }
+  .visual-inspector { border-left: 0; }
+}
+@media(max-width: 550px) {
+  .visual-choices { grid-template-columns: minmax(0, 1fr); }
+  .visual-toolbar label { margin-left: 0; }
+}

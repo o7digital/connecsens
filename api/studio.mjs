@@ -1,21 +1,14 @@
 import { createCipheriv, createDecipheriv, createHash, randomBytes } from 'node:crypto';
+import { changedCopy } from '../server/public-content.mjs';
+import { CMS as cms, mediaLimit, mediaMatches, publicMediaUrl, validId as identifier } from '../server/directus-media.mjs';
 
 export const config = { maxDuration: 30 };
 
-const cms = 'https://directus-production-9d562552.up.railway.app';
-const crm = 'https://api.crm.o7digitalgroup.com/api';
 const site = 'https://connecsens.vercel.app';
-const tenantId = '66f35d5e-1c73-407f-aaae-6997c46ddc4a';
 const owner = 'olivier.steineur@icloud.com';
 const cookieName = '__Host-connecsens_studio';
 const sessionLifetime = 8 * 60 * 60 * 1000;
-const identifier = /^[a-f\d]{8}-(?:[a-f\d]{4}-){3}[a-f\d]{12}$/i;
-const pageFields = 'id,route,language,status,headline,intro,article,baseline_intro,baseline_article';
-const crmFields = {
-  clients: ['name', 'firstName', 'company', 'email', 'phone', 'clientStatus'],
-  deals: ['title', 'value', 'currency', 'pipelineId', 'stageId', 'clientId', 'expectedCloseDate'],
-  tasks: ['title', 'clientId', 'dueDate', 'status', 'priority'],
-};
+const pageFields = 'id,route,language,status,headline,intro,article,baseline_headline,baseline_intro,baseline_article,visual_content,seo_title,seo_description,seo_locked';
 
 class StudioError extends Error {
   constructor(status, message) {
@@ -82,10 +75,10 @@ function withTokens(session, auth) {
   return { ...session, token: auth.access_token, refresh: auth.refresh_token, renewAt: Date.now() + auth.expires };
 }
 
-function body(req) {
+function body(req, limit = 520000) {
   if (!/^application\/json(?:;|$)/i.test(req.headers['content-type'] || '')) throw new StudioError(415, 'Format JSON requis.');
   const raw = typeof req.body === 'string' ? req.body : JSON.stringify(req.body ?? {});
-  if (Buffer.byteLength(raw) > 520000) throw new StudioError(413, 'Ce contenu dépasse la taille permise.');
+  if (Buffer.byteLength(raw) > limit) throw new StudioError(413, 'Ce contenu dépasse la taille permise.');
   try {
     const data = JSON.parse(raw);
     if (!data || Array.isArray(data) || typeof data !== 'object') throw new Error('object required');
@@ -96,101 +89,41 @@ function body(req) {
 }
 
 function editedPage(data) {
-  const fields = {};
-  if (typeof data.headline === 'string' && data.headline.trim().length <= 400 && data.headline.trim()) fields.headline = data.headline.trim();
-  if (['draft', 'published', 'archived'].includes(data.status)) fields.status = data.status;
-  for (const field of ['intro', 'article']) {
-    if (typeof data[field] === 'string' && data[field].length <= 480000) fields[field] = data[field] || null;
+  const { status, visual, title, description, locked } = data;
+  const key = /^(?:[a-z0-9]+-\d+\/)*[a-z0-9]+-\d+$/;
+  if (!['draft', 'published', 'archived'].includes(status) || typeof title !== 'string' || title.length > 120 ||
+      typeof description !== 'string' || description.length > 320 || typeof locked !== 'boolean' ||
+      !visual || !visual.text || !visual.media || Array.isArray(visual.text) || Array.isArray(visual.media) ||
+      typeof visual.text !== 'object' || typeof visual.media !== 'object') {
+    throw new StudioError(400, 'Vérifie le statut et les champs de la page.');
   }
-  if (!fields.headline || !fields.status || Object.keys(fields).length !== Object.keys(data).length) {
-    throw new StudioError(400, 'Vérifie le titre, le statut et la taille du contenu.');
+  const text = Object.entries(visual.text);
+  const media = Object.entries(visual.media);
+  if (text.length > 500 || media.length > 150 || text.some(([id, value]) => !key.test(id) || id.length > 500 || typeof value !== 'string' || value.length > 48000) ||
+      media.some(([id, value]) => !key.test(id) || id.length > 500 || !value || typeof value.url !== 'string' || value.url.length > 2200 ||
+        !/^(?:https:\/\/|\/api\/media\?|\/assets\/)/i.test(value.url) || typeof value.alt !== 'string' || value.alt.length > 220)) {
+    throw new StudioError(400, 'Un texte ou une adresse de média est invalide.');
   }
-  return fields;
+  return { status, visual_content: { text: Object.fromEntries(text), media: Object.fromEntries(media) }, seo_title: title.trim() || null, seo_description: description.trim() || null, seo_locked: locked };
 }
 
-let crmConnection;
-async function crmToken() {
-  const email = process.env.STUDIO_CRM_EMAIL;
-  const password = process.env.STUDIO_CRM_PASSWORD;
-  if (!email || !password) throw new StudioError(503, 'Le connecteur CRM est en cours de configuration.');
-  if (!crmConnection || crmConnection.until <= Date.now()) {
-    const result = await upstream(crm, '/auth/login', { method: 'POST', data: { email, password } });
-    const { user } = await upstream(crm, '/auth/me', { token: result.token });
-    if (user?.tenantId !== tenantId || user.email !== email) throw new StudioError(403, 'Compte CRM non autorisé pour Connec’Sens.');
-    crmConnection = { token: result.token, until: Date.now() + 5 * 60 * 1000 };
+async function upload(req, session, secret) {
+  const { filename, type, content } = body(req, 4_020_000);
+  if (typeof filename !== 'string' || !filename.trim() || filename.length > 180 || typeof content !== 'string' ||
+      content.length > Math.ceil(mediaLimit / 3) * 4 || !/^[A-Za-z0-9+/]+={0,2}$/.test(content)) {
+    throw new StudioError(400, 'Sélectionne un fichier photo ou vidéo de 3 Mo maximum.');
   }
-  return crmConnection.token;
-}
-
-async function crmAction(action, req, id) {
-  const method = req.method;
-  const read = method === 'GET';
-  const token = await crmToken();
-  const request = (path, data) => upstream(crm, path, { token, method, data });
-  if (Object.hasOwn(crmFields, action) && ((read && !id) || (method === 'POST' && !id) || (method === 'PATCH' && id))) {
-    let value;
-    if (!read) {
-      value = body(req);
-      if (!Object.keys(value).length || Object.keys(value).some(field => !crmFields[action].includes(field))) {
-        throw new StudioError(400, 'Ce champ n’est pas modifiable dans le Studio.');
-      }
-    }
-    return request(`/${action}${id ? `/${id}` : ''}`, value);
-  }
-  if (action === 'pipelines' && read && !id) {
-    const pipelines = await request('/pipelines');
-    return Promise.all(pipelines.map(pipeline => request(`/pipelines/${pipeline.id}`)));
-  }
-  if (action === 'maps' && !id && (read || method === 'POST')) {
-    return request('/editorial/maps', read ? undefined : body(req));
-  }
-  if (action === 'buffer' && read && !id) {
-    const marketing = await request('/marketing');
-    if (marketing.tenantId !== tenantId) throw new StudioError(403, 'Espace marketing non autorisé.');
-    const buffer = marketing.setup?.buffer;
-    return {
-      configured: Boolean(buffer?.apiKeyConfigured || buffer?.apiKey),
-      organizationId: buffer?.organizationId || '',
-      campaigns: marketing.campaigns.filter(row => row.kind === 'SOCIAL').map(({ id, version, title, document, dispatches }) => ({
-        id, version, title, text: document?.socialText || '', mediaUrl: document?.mediaUrl || '',
-        sent: (dispatches ?? []).filter(dispatch => dispatch.state === 'CONFIRMED').length,
-      })),
-    };
-  }
-  if (action === 'buffer-connection' && !id && method === 'PATCH') {
-    const { apiKey, organizationId = '' } = body(req);
-    if (typeof apiKey !== 'string' || !apiKey.trim() || apiKey.length > 500 || typeof organizationId !== 'string' || organizationId.length > 180) {
-      throw new StudioError(400, 'Saisis la clé API du compte Buffer de Connec’Sens.');
-    }
-    return request('/marketing/connections', { provider: 'buffer', config: { apiKey: apiKey.trim(), organizationId: organizationId.trim() } });
-  }
-  if (action === 'buffer-channels' && !id && read) return request('/marketing/buffer/channels');
-  if (action === 'buffer-draft' && ((method === 'POST' && !id) || (method === 'PATCH' && id))) {
-    const { title, text, mediaUrl = '', version } = body(req);
-    if (typeof title !== 'string' || !title.trim() || title.length > 180 || typeof text !== 'string' || !text.trim() || text.length > 5000 ||
-      typeof mediaUrl !== 'string' || mediaUrl.length > 2000 || (mediaUrl && !mediaUrl.startsWith('https://')) || (id && !Number.isInteger(version))) {
-      throw new StudioError(400, 'Renseigne un titre, le texte de la publication et une URL HTTPS si nécessaire.');
-    }
-    if (id) {
-      const marketing = await upstream(crm, '/marketing', { token });
-      if (!marketing.campaigns.some(row => row.id === id && row.kind === 'SOCIAL')) throw new StudioError(404, 'Brouillon social introuvable.');
-    }
-    const result = await request(`/marketing/campaigns${id ? `/${id}` : ''}`, {
-      title: title.trim(), kind: 'SOCIAL', status: 'DRAFT', timezone: 'Europe/Paris',
-      document: { socialText: text, mediaUrl }, ...(id && { version }),
-    });
-    return { id: result.id, version: result.version };
-  }
-  if (action === 'buffer-send' && method === 'POST' && id) {
-    const { version, channelIds } = body(req);
-    if (!Number.isInteger(version) || !Array.isArray(channelIds) || channelIds.length < 1 || channelIds.length > 20 ||
-      channelIds.some(channel => typeof channel !== 'string' || channel.length > 180)) {
-      throw new StudioError(400, 'Sélectionne au moins un canal Buffer.');
-    }
-    const result = await request(`/marketing/campaigns/${id}/dispatch`, { version, channelIds, action: 'BUFFER_DRAFT' });
-    return { confirmed: result.results.filter(row => row.state === 'CONFIRMED').length, total: result.results.length };
-  }
-  throw new StudioError(404, 'Fonction indisponible.');
+  const bytes = Buffer.from(content, 'base64');
+  if (bytes.length > mediaLimit || !mediaMatches(bytes, type)) throw new StudioError(400, 'Format non pris en charge. Utilise JPG, PNG, WebP, AVIF, MP4 ou WebM.');
+  const form = new FormData();
+  form.append('file', new Blob([bytes], { type }), filename.replace(/[\\/]/g, '-'));
+  const response = await fetch(`${cms}/files`, {
+    method: 'POST', headers: { Authorization: `Bearer ${session.token}` }, body: form,
+    redirect: 'error', signal: AbortSignal.timeout(16000),
+  });
+  const id = response.ok ? (await response.json()).data?.id : null;
+  if (!id || !identifier.test(id)) throw new StudioError(502, 'L’importation a échoué. Réessaie dans un instant.');
+  return { url: publicMediaUrl(id, secret) };
 }
 
 export default async function handler(req, res) {
@@ -241,16 +174,24 @@ export default async function handler(req, res) {
       const { data } = await cmsRequest('/items/site_pages?fields=id,route,language,status,headline&sort=route&limit=400', session.token);
       return res.status(200).json(data);
     }
+    if (action === 'upload' && req.method === 'POST') return res.status(200).json(await upload(req, session, secret));
     if (action === 'page' && id && ['GET', 'PATCH'].includes(req.method)) {
       const path = `/items/site_pages/${id}?fields=${pageFields}`;
-      const data = req.method === 'PATCH' ? editedPage(body(req)) : undefined;
-      const page = await cmsRequest(path, session.token, req.method, data);
-      const { baseline_intro, baseline_article, ...copy } = page.data;
-      return res.status(200).json({ ...copy, hasIntro: Boolean(baseline_intro || copy.intro), hasArticle: Boolean(baseline_article || copy.article) });
+      const previous = (await cmsRequest(path, session.token)).data;
+      let page = previous;
+      if (req.method === 'PATCH') {
+        const data = editedPage(body(req));
+        if (previous.seo_locked && data.seo_locked && JSON.stringify(previous.visual_content ?? { text: {}, media: {} }) !== JSON.stringify(data.visual_content)) {
+          throw new StudioError(409, 'Désactive la protection SEO avant de modifier le texte ou les médias.');
+        }
+        page = (await cmsRequest(path, session.token, 'PATCH', data)).data;
+      }
+      return res.status(200).json({ ...page, legacy: {
+        headline: changedCopy(page.headline, page.baseline_headline), intro: changedCopy(page.intro, page.baseline_intro),
+        article: changedCopy(page.article, page.baseline_article),
+      } });
     }
-    const { data: profile } = await cmsRequest('/users/me?fields=id,email', session.token);
-    if (profile?.email?.toLowerCase() !== owner) throw new StudioError(403, 'Compte non autorisé.');
-    return res.status(200).json(await crmAction(action, req, id));
+    throw new StudioError(404, 'Fonction indisponible.');
   } catch (err) {
     if (err.status === 401 && action !== 'login') setCookie(res, key, null);
     return res.status(err.status || 502).json({ error: err instanceof StudioError ? err.message : 'Le Studio ne peut pas joindre ce service. Réessaie dans un instant.' });

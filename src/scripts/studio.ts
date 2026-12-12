@@ -1,7 +1,5 @@
-import { createCrm } from './studio-crm';
 import { errorText, getElement, showMessage, StudioRequestError, studioRequest } from './studio-client';
 import { createPageEditor } from './studio-pages';
-import { createBuffer, createMindMap } from './studio-social';
 
 const signIn = getElement('sign-in');
 const studio = getElement('studio');
@@ -17,7 +15,7 @@ const account = getElement('account-email');
 const breadcrumb = getElement('breadcrumb');
 const panels = Array.from(document.querySelectorAll<HTMLElement>('[data-panel]'));
 const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-nav]'));
-const loaders = { site: createPageEditor(), crm: createCrm(), carte: createMindMap(), buffer: createBuffer() };
+const loadPages = createPageEditor();
 let active = false;
 
 function setMobileNav(open: boolean) {
@@ -35,10 +33,12 @@ function setSection() {
     else link.removeAttribute('aria-current');
   }
   for (const panel of panels) panel.hidden = panel.dataset.panel !== section;
-  breadcrumb.textContent = nav?.textContent?.trim().replace(/^[◈▤◉⌘▱]\s*/, '') || 'Vue d’ensemble';
+  breadcrumb.textContent = nav?.textContent?.trim().replace(/^[◈▤◉⌘▱◇]\s*/, '') || 'Vue d’ensemble';
   setMobileNav(false);
   window.scrollTo(0, 0);
-  if (Object.hasOwn(loaders, section)) void loaders[section as keyof typeof loaders]();
+  if (section === 'site') void loadPages();
+  const frame = document.querySelector<HTMLIFrameElement>(`[data-panel="${section}"] iframe[data-crm-src]`);
+  if (frame && !frame.getAttribute('src') && frame.dataset.crmSrc) frame.src = frame.dataset.crmSrc;
 }
 
 function openStudio(email: string) {

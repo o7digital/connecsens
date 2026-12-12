@@ -1,22 +1,28 @@
 {
   "framework": "astro",
   "installCommand": "npm ci",
-  "buildCommand": "npm run build",
+  "buildCommand": "npm run build && node scripts/package-public-pages.mjs",
   "cleanUrls": true,
   "outputDirectory": "dist",
   "headers": [
     {
       "source": "/admin",
       "headers": [
-        { "key": "Content-Security-Policy", "value": "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'" },
-        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+        {
+          "key": "Content-Security-Policy",
+          "value": "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
       ]
     }
   ],
   "rewrites": [
     {
       "source": "/es",
-      "destination": "/"
+      "destination": "/api/public-page?route=/es"
     },
     {
       "source": "/blog",
@@ -27,7 +33,7 @@
           "value": "(?<page>[2-9]|1[0-4])"
         }
       ],
-      "destination": "/blog/page/:page"
+      "destination": "/api/public-page?route=/blog/page/:page"
     },
     {
       "source": "/es/blog",
@@ -38,7 +44,7 @@
           "value": "(?<page>[2-9]|1[0-2])"
         }
       ],
-      "destination": "/es/blog/page/:page"
+      "destination": "/api/public-page?route=/es/blog/page/:page"
     },
     {
       "source": "/en/blog",
@@ -49,19 +55,32 @@
           "value": "(?<page>[2-9]|1[0-4])"
         }
       ],
-      "destination": "/en/blog/page/:page"
+      "destination": "/api/public-page?route=/en/blog/page/:page"
     },
     {
       "source": "/blog",
-      "destination": "/blog/page/1"
+      "destination": "/api/public-page?route=/blog/page/1"
     },
     {
       "source": "/es/blog",
-      "destination": "/es/blog/page/1"
+      "destination": "/api/public-page?route=/es/blog/page/1"
     },
     {
       "source": "/en/blog",
-      "destination": "/en/blog/page/1"
+      "destination": "/api/public-page?route=/en/blog/page/1"
+    },
+    {
+      "source": "/",
+      "destination": "/api/public-page?route=/"
+    },
+    {
+      "source": "/:route*",
+      "destination": "/api/public-page?route=/:route*"
     }
-  ]
+  ],
+  "functions": {
+    "api/public-page.mjs": {
+      "includeFiles": "server-pages/**/*.html"
+    }
+  }
 }
